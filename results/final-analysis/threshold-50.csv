@@ -1,0 +1,12 @@
+environment,method,seeds_reaching_50_percent,mean_first_episode_reaching_50_percent,std_first_episode_reaching_50_percent
+N2,Tabular Q,3,1833.3333333333333,235.70226039551585
+N2,Linear Q,5,1400.0,200.0
+N2,DQN,5,700.0,244.94897427831782
+N4,Tabular Q,5,4600.0,583.09518948453
+N4,Linear Q,5,3800.0,871.7797887081347
+N4,Curriculum,4,3875.0,739.509972887452
+N4,DQN,5,3400.0,489.89794855663564
+N6,Tabular Q,0,,
+N6,Linear Q,0,,
+N6,Curriculum,0,,
+N6,DQN,1,4000.0,0.0

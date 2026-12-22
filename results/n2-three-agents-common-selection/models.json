@@ -1,0 +1,77 @@
+[
+  {
+    "condition": "tabular-shaped",
+    "seed": 0,
+    "model": "results/n2-comparison/tabular-shaped/seed-0/checkpoint-2000.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 0,
+    "model": "results/n2-comparison/linear-shaped/seed-0/checkpoint-2000.npz"
+  },
+  {
+    "condition": "dqn-shaped",
+    "seed": 0,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-0/checkpoint-1000.npz"
+  },
+  {
+    "condition": "tabular-shaped",
+    "seed": 1,
+    "model": "results/n2-comparison/tabular-shaped/seed-1/checkpoint-2000.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 1,
+    "model": "results/n2-comparison/linear-shaped/seed-1/checkpoint-1000.npz"
+  },
+  {
+    "condition": "dqn-shaped",
+    "seed": 1,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-1/checkpoint-1000.npz"
+  },
+  {
+    "condition": "tabular-shaped",
+    "seed": 2,
+    "model": "results/n2-comparison/tabular-shaped/seed-2/checkpoint-2000.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 2,
+    "model": "results/n2-comparison/linear-shaped/seed-2/checkpoint-2000.npz"
+  },
+  {
+    "condition": "dqn-shaped",
+    "seed": 2,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-2/checkpoint-2000.npz"
+  },
+  {
+    "condition": "tabular-shaped",
+    "seed": 3,
+    "model": "results/n2-comparison/tabular-shaped/seed-3/checkpoint-1000.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 3,
+    "model": "results/n2-comparison/linear-shaped/seed-3/checkpoint-2000.npz"
+  },
+  {
+    "condition": "dqn-shaped",
+    "seed": 3,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-3/checkpoint-2000.npz"
+  },
+  {
+    "condition": "tabular-shaped",
+    "seed": 4,
+    "model": "results/n2-comparison/tabular-shaped/seed-4/checkpoint-2000.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 4,
+    "model": "results/n2-comparison/linear-shaped/seed-4/checkpoint-2000.npz"
+  },
+  {
+    "condition": "dqn-shaped",
+    "seed": 4,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-4/checkpoint-1000.npz"
+  }
+]

@@ -1,0 +1,5 @@
+minigrid
+gymnasium
+numpy
+matplotlib
+torch

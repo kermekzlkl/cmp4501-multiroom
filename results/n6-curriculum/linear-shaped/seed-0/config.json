@@ -1,0 +1,19 @@
+{
+  "agent": "linear",
+  "env": "MiniGrid-MultiRoom-N6-v0",
+  "episodes": 5000,
+  "seed": 0,
+  "alpha": 0.05,
+  "gamma": 0.99,
+  "epsilon_min": 0.05,
+  "epsilon_start": 1.0,
+  "epsilon_decay": 0.9993,
+  "eval_every": 500,
+  "eval_episodes": 100,
+  "shaping": true,
+  "record_videos": true,
+  "video_seed": 1000000000,
+  "test_seed_base": 3900000000,
+  "init_model": null,
+  "output": "results/n6-curriculum/linear-shaped/seed-0"
+}

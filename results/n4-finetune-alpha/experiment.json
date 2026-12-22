@@ -1,0 +1,25 @@
+{
+  "env": "MiniGrid-MultiRoom-N4-S5-v1",
+  "episodes": 4000,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "eval_every": 500,
+  "eval_episodes": 100,
+  "workers": 5,
+  "alpha": 0.025,
+  "epsilon_decay": 0.9993,
+  "epsilon_start": 1.0,
+  "test_seed_base": 3600000000,
+  "select_best": true,
+  "conditions": [
+    "linear-transfer"
+  ],
+  "transfer_source": "results/n2-linear-selected/linear-shaped",
+  "resume": false,
+  "output": "results/n4-finetune-alpha"
+}

@@ -1,0 +1,9 @@
+{
+  "manifest": "/tmp/cmp4501-retention-manifest.json",
+  "env": [
+    "MiniGrid-MultiRoom-N2-S4-v0"
+  ],
+  "episodes": 100,
+  "test_seed_base": 3800000000,
+  "output": "results/n4-to-n2"
+}

@@ -1,0 +1,16 @@
+condition,seed,success_rate,mean_return,mean_steps
+linear-transfer,0,0.47,0.3626750000000001,51.94
+linear-transfer,1,0.42,0.32527500000000004,54.82
+linear-transfer,2,0.47,0.3562624999999999,52.51
+linear-transfer,3,0.78,0.5904375,34.45
+linear-transfer,4,0.57,0.4366875,46.25
+random,0,0.0,0.0,80.0
+linear-zero-shot,0,0.03,0.0238125,78.15
+random,1,0.0,0.0,80.0
+linear-zero-shot,1,0.05,0.039875,76.9
+random,2,0.0,0.0,80.0
+linear-zero-shot,2,0.06,0.0470625,76.35
+random,3,0.0,0.0,80.0
+linear-zero-shot,3,0.07,0.0552625,75.71
+random,4,0.0,0.0,80.0
+linear-zero-shot,4,0.02,0.0160625,78.75

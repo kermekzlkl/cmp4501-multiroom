@@ -1,0 +1,6 @@
+{
+  "episode": 1500,
+  "success_rate": 0.84,
+  "mean_return": 0.69015,
+  "mean_steps": 13.06
+}

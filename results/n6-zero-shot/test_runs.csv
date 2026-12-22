@@ -1,0 +1,11 @@
+source,seed,success_rate,mean_return,mean_steps
+linear-shaped,0,0.0,0.0,120.0
+linear-shaped,1,0.0,0.0,120.0
+linear-shaped,2,0.0,0.0,120.0
+linear-shaped,3,0.0,0.0,120.0
+linear-shaped,4,0.0,0.0,120.0
+linear-transfer,0,0.0,0.0,120.0
+linear-transfer,1,0.0,0.0,120.0
+linear-transfer,2,0.0,0.0,120.0
+linear-transfer,3,0.0,0.0,120.0
+linear-transfer,4,0.0,0.0,120.0

@@ -1,0 +1,4 @@
+episode,training_seed,layout_seed,return,steps,file
+0,0,1000000000,0.0,40,linear-episode-0.mp4
+1000,0,1000000000,0.0,40,linear-episode-1000.mp4
+2000,0,1000000000,0.8425,7,linear-episode-2000.mp4

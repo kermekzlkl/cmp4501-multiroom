@@ -1,0 +1,162 @@
+"""Train and evaluate the two Q-learning agents on held-out room layouts."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+import subprocess
+
+import gymnasium as gym
+import minigrid  # Registers environments.
+import numpy as np
+
+from agents import ACTIONS, LinearQAgent, TabularQAgent, choose_action, encode_observation
+
+
+def run_episode(env, agent, seed, rng, epsilon, training=False, shaping=False, frame_callback=None):
+    obs, _ = env.reset(seed=seed)
+    state = encode_observation(obs)
+    if frame_callback is not None:
+        frame_callback(env.render())
+    visited = {tuple(env.unwrapped.agent_pos)}
+    opened = set()
+    total_reward, steps = 0.0, 0
+    while True:
+        action = choose_action(agent, state, epsilon, rng)
+        front_pos = tuple(env.unwrapped.front_pos)
+        door = env.unwrapped.grid.get(*front_pos)
+        was_closed = door is not None and door.type == "door" and not door.is_open
+        obs, reward, terminated, truncated, _ = env.step(ACTIONS[action])
+        if frame_callback is not None:
+            frame_callback(env.render())
+        next_state = encode_observation(obs)
+        done = terminated or truncated
+        learning_reward = reward
+        if training and shaping:
+            # Position and door status are used only by the training reward.
+            position = tuple(env.unwrapped.agent_pos)
+            learning_reward -= 0.01
+            if position not in visited:
+                learning_reward += 0.025
+                visited.add(position)
+            if was_closed and door.is_open and front_pos not in opened:
+                learning_reward += 0.1
+                opened.add(front_pos)
+        if training:
+            agent.update(state, action, learning_reward, next_state, done)
+        total_reward += reward
+        steps += 1
+        state = next_state
+        if done:
+            return total_reward, steps
+
+
+def evaluate(env, agent, episodes, seed_base=1_000_000_000, policy_seed=12345):
+    # Fixed, disjoint seeds are shared by all methods and training runs.
+    rng = np.random.default_rng(policy_seed)
+    results = [run_episode(env, agent, seed_base + i, rng, 0.0) for i in range(episodes)]
+    returns, lengths = np.asarray(results).T
+    return {
+        "success_rate": float(np.mean(returns > 0)),
+        "mean_return": float(np.mean(returns)),
+        "mean_steps": float(np.mean(lengths)),
+    }
+
+
+def save_model(agent, path):
+    if isinstance(agent, LinearQAgent):
+        np.savez_compressed(path, weights=agent.weights)
+    else:
+        keys = list(agent.q)
+        states = np.array([np.frombuffer(key, dtype=np.uint8) for key in keys], dtype=np.uint8)
+        values = np.array([agent.q[key] for key in keys])
+        np.savez_compressed(path, states=states, values=values)
+
+
+def save_video(frames, output):
+    fps = max(4, (len(frames) + 19) // 20)
+    height, width = frames[0].shape[:2]
+    # Hold the final frame when a successful episode is very short.
+    frames.extend([frames[-1]] * max(0, 10 * fps - len(frames)))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    command = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+               "-s", f"{width}x{height}", "-r", str(fps), "-i", "-", "-an", "-c:v", "libx264",
+               "-crf", "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)]
+    subprocess.run(command, input=np.asarray(frames, dtype=np.uint8).tobytes(), check=True)
+
+
+def train(args):
+    agent_class = TabularQAgent if args.agent == "tabular" else LinearQAgent
+    agent = agent_class(alpha=args.alpha, gamma=args.gamma)
+    env = gym.make(args.env, render_mode="rgb_array" if args.record_videos else None)
+    rng = np.random.default_rng(args.seed)
+    layout_rng = np.random.default_rng(args.seed)
+    args.output.mkdir(parents=True, exist_ok=True)
+    if (args.output / "config.json").exists():
+        env.close()
+        raise FileExistsError(f"Choose a new output directory: {args.output}")
+    (args.output / "config.json").write_text(json.dumps(vars(args), default=str, indent=2))
+    rows = []
+    video_rows = []
+    try:
+        for episode in range(args.episodes + 1):
+            if episode > 0:
+                epsilon = max(args.epsilon_min, args.epsilon_decay ** (episode - 1))
+                layout_seed = int(layout_rng.integers(1_000_000_000))
+                run_episode(env, agent, layout_seed, rng, epsilon, training=True, shaping=args.shaping)
+            if episode % args.eval_every == 0 or episode == args.episodes:
+                metrics = evaluate(env, agent, args.eval_episodes)
+                rows.append({"episode": episode, **metrics})
+                print(f"{args.agent} episode {episode}: {metrics}", flush=True)
+            if episode in (0, args.episodes // 2, args.episodes):
+                save_model(agent, args.output / f"checkpoint-{episode}.npz")
+                if args.record_videos:
+                    frames = []
+                    reward, steps = run_episode(env, agent, args.video_seed, np.random.default_rng(12345),
+                                                0.0, frame_callback=frames.append)
+                    video_path = args.output / "videos" / f"episode-{episode}.mp4"
+                    save_video(frames, video_path)
+                    video_rows.append({"episode": episode, "layout_seed": args.video_seed,
+                                       "return": reward, "steps": steps, "file": str(video_path.relative_to(args.output))})
+                    with (args.output / "video_manifest.csv").open("w", newline="") as file:
+                        writer = csv.DictWriter(file, fieldnames=list(video_rows[0]))
+                        writer.writeheader()
+                        writer.writerows(video_rows)
+        save_model(agent, args.output / "model.npz")
+        test_metrics = evaluate(env, agent, args.eval_episodes, seed_base=2_000_000_000)
+        (args.output / "test.json").write_text(json.dumps(test_metrics, indent=2))
+        print(f"{args.agent} final test: {test_metrics}", flush=True)
+        with (args.output / "evaluation.csv").open("w", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+    finally:
+        env.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--agent", choices=("tabular", "linear"), required=True)
+    parser.add_argument("--env", default="MiniGrid-MultiRoom-N2-S4-v0")
+    parser.add_argument("--episodes", type=int, default=2000)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--alpha", type=float, default=0.1)
+    parser.add_argument("--gamma", type=float, default=0.99)
+    parser.add_argument("--epsilon-min", type=float, default=0.05)
+    parser.add_argument("--epsilon-decay", type=float, default=0.998)
+    parser.add_argument("--eval-every", type=int, default=500)
+    parser.add_argument("--eval-episodes", type=int, default=100)
+    parser.add_argument("--shaping", action="store_true")
+    parser.add_argument("--record-videos", action="store_true")
+    parser.add_argument("--video-seed", type=int, default=1_000_000_000)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if min(args.episodes, args.eval_every, args.eval_episodes) < 1:
+        parser.error("episode counts and evaluation interval must be positive")
+    if not (0 < args.alpha <= 1 and 0 <= args.gamma <= 1 and 0 <= args.epsilon_min <= 1 and 0 < args.epsilon_decay <= 1):
+        parser.error("invalid learning or exploration parameters")
+    train(args)
+
+
+if __name__ == "__main__":
+    main()

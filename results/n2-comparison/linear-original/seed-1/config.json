@@ -1,0 +1,14 @@
+{
+  "agent": "linear",
+  "env": "MiniGrid-MultiRoom-N2-S4-v0",
+  "episodes": 2000,
+  "seed": 1,
+  "alpha": 0.1,
+  "gamma": 0.99,
+  "epsilon_min": 0.05,
+  "epsilon_decay": 0.998,
+  "eval_every": 500,
+  "eval_episodes": 100,
+  "shaping": false,
+  "output": "results/n2-comparison/linear-original/seed-1"
+}

@@ -1,0 +1,3 @@
+env,condition,success_rate_mean,success_rate_std,mean_return_mean,mean_return_std,mean_steps_mean,mean_steps_std
+MiniGrid-MultiRoom-N2-S4-v0,n4-curriculum,1.0,0.0,0.83422,0.005738867484094715,7.368,0.2550607770708778
+MiniGrid-MultiRoom-N4-S5-v1,n4-curriculum,0.5160000000000001,0.05314132102234569,0.391665,0.03946660091140357,49.772000000000006,3.0409038130134936

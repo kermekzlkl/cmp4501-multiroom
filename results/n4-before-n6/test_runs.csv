@@ -1,0 +1,11 @@
+env,condition,seed,model,success_rate,mean_return,mean_steps
+MiniGrid-MultiRoom-N2-S4-v0,n4-curriculum,0,results/n4-curriculum/linear-transfer/seed-0/best-model.npz,1.0,0.8361999999999999,7.28
+MiniGrid-MultiRoom-N2-S4-v0,n4-curriculum,1,results/n4-curriculum/linear-transfer/seed-1/best-model.npz,1.0,0.8433999999999999,6.96
+MiniGrid-MultiRoom-N2-S4-v0,n4-curriculum,2,results/n4-curriculum/linear-transfer/seed-2/best-model.npz,1.0,0.82855,7.62
+MiniGrid-MultiRoom-N2-S4-v0,n4-curriculum,3,results/n4-curriculum/linear-transfer/seed-3/best-model.npz,1.0,0.82765,7.66
+MiniGrid-MultiRoom-N2-S4-v0,n4-curriculum,4,results/n4-curriculum/linear-transfer/seed-4/best-model.npz,1.0,0.8352999999999998,7.32
+MiniGrid-MultiRoom-N4-S5-v1,n4-curriculum,0,results/n4-curriculum/linear-transfer/seed-0/best-model.npz,0.58,0.4424125,45.83
+MiniGrid-MultiRoom-N4-S5-v1,n4-curriculum,1,results/n4-curriculum/linear-transfer/seed-1/best-model.npz,0.52,0.400975,48.98
+MiniGrid-MultiRoom-N4-S5-v1,n4-curriculum,2,results/n4-curriculum/linear-transfer/seed-2/best-model.npz,0.49,0.3649,51.92
+MiniGrid-MultiRoom-N4-S5-v1,n4-curriculum,3,results/n4-curriculum/linear-transfer/seed-3/best-model.npz,0.56,0.41892500000000005,47.74
+MiniGrid-MultiRoom-N4-S5-v1,n4-curriculum,4,results/n4-curriculum/linear-transfer/seed-4/best-model.npz,0.43,0.3311125,54.39

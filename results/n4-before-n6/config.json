@@ -1,0 +1,10 @@
+{
+  "manifest": "/tmp/cmp4501-n4-before-n6.json",
+  "env": [
+    "MiniGrid-MultiRoom-N2-S4-v0",
+    "MiniGrid-MultiRoom-N4-S5-v1"
+  ],
+  "episodes": 100,
+  "test_seed_base": 4000000000,
+  "output": "results/n4-before-n6"
+}

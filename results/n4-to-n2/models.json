@@ -1,0 +1,152 @@
+[
+  {
+    "condition": "n2-linear",
+    "seed": 0,
+    "model": "results/n2-linear-selected/linear-shaped/seed-0/best-model.npz"
+  },
+  {
+    "condition": "n2-linear",
+    "seed": 1,
+    "model": "results/n2-linear-selected/linear-shaped/seed-1/best-model.npz"
+  },
+  {
+    "condition": "n2-linear",
+    "seed": 2,
+    "model": "results/n2-linear-selected/linear-shaped/seed-2/best-model.npz"
+  },
+  {
+    "condition": "n2-linear",
+    "seed": 3,
+    "model": "results/n2-linear-selected/linear-shaped/seed-3/best-model.npz"
+  },
+  {
+    "condition": "n2-linear",
+    "seed": 4,
+    "model": "results/n2-linear-selected/linear-shaped/seed-4/best-model.npz"
+  },
+  {
+    "condition": "n4-direct-linear",
+    "seed": 0,
+    "model": "results/n4-curriculum/linear-shaped/seed-0/best-model.npz"
+  },
+  {
+    "condition": "n4-direct-linear",
+    "seed": 1,
+    "model": "results/n4-curriculum/linear-shaped/seed-1/best-model.npz"
+  },
+  {
+    "condition": "n4-direct-linear",
+    "seed": 2,
+    "model": "results/n4-curriculum/linear-shaped/seed-2/best-model.npz"
+  },
+  {
+    "condition": "n4-direct-linear",
+    "seed": 3,
+    "model": "results/n4-curriculum/linear-shaped/seed-3/best-model.npz"
+  },
+  {
+    "condition": "n4-direct-linear",
+    "seed": 4,
+    "model": "results/n4-curriculum/linear-shaped/seed-4/best-model.npz"
+  },
+  {
+    "condition": "n4-curriculum",
+    "seed": 0,
+    "model": "results/n4-curriculum/linear-transfer/seed-0/best-model.npz"
+  },
+  {
+    "condition": "n4-curriculum",
+    "seed": 1,
+    "model": "results/n4-curriculum/linear-transfer/seed-1/best-model.npz"
+  },
+  {
+    "condition": "n4-curriculum",
+    "seed": 2,
+    "model": "results/n4-curriculum/linear-transfer/seed-2/best-model.npz"
+  },
+  {
+    "condition": "n4-curriculum",
+    "seed": 3,
+    "model": "results/n4-curriculum/linear-transfer/seed-3/best-model.npz"
+  },
+  {
+    "condition": "n4-curriculum",
+    "seed": 4,
+    "model": "results/n4-curriculum/linear-transfer/seed-4/best-model.npz"
+  },
+  {
+    "condition": "n4-tabular",
+    "seed": 0,
+    "model": "results/n4-curriculum/tabular-shaped/seed-0/best-model.npz"
+  },
+  {
+    "condition": "n4-tabular",
+    "seed": 1,
+    "model": "results/n4-curriculum/tabular-shaped/seed-1/best-model.npz"
+  },
+  {
+    "condition": "n4-tabular",
+    "seed": 2,
+    "model": "results/n4-curriculum/tabular-shaped/seed-2/best-model.npz"
+  },
+  {
+    "condition": "n4-tabular",
+    "seed": 3,
+    "model": "results/n4-curriculum/tabular-shaped/seed-3/best-model.npz"
+  },
+  {
+    "condition": "n4-tabular",
+    "seed": 4,
+    "model": "results/n4-curriculum/tabular-shaped/seed-4/best-model.npz"
+  },
+  {
+    "condition": "n4-lower-alpha",
+    "seed": 0,
+    "model": "results/n4-finetune-alpha/linear-transfer/seed-0/best-model.npz"
+  },
+  {
+    "condition": "n4-lower-alpha",
+    "seed": 1,
+    "model": "results/n4-finetune-alpha/linear-transfer/seed-1/best-model.npz"
+  },
+  {
+    "condition": "n4-lower-alpha",
+    "seed": 2,
+    "model": "results/n4-finetune-alpha/linear-transfer/seed-2/best-model.npz"
+  },
+  {
+    "condition": "n4-lower-alpha",
+    "seed": 3,
+    "model": "results/n4-finetune-alpha/linear-transfer/seed-3/best-model.npz"
+  },
+  {
+    "condition": "n4-lower-alpha",
+    "seed": 4,
+    "model": "results/n4-finetune-alpha/linear-transfer/seed-4/best-model.npz"
+  },
+  {
+    "condition": "n4-lower-epsilon",
+    "seed": 0,
+    "model": "results/n4-finetune-exploration/linear-transfer/seed-0/checkpoint-3500.npz"
+  },
+  {
+    "condition": "n4-lower-epsilon",
+    "seed": 1,
+    "model": "results/n4-finetune-exploration/linear-transfer/seed-1/checkpoint-3000.npz"
+  },
+  {
+    "condition": "n4-lower-epsilon",
+    "seed": 2,
+    "model": "results/n4-finetune-exploration/linear-transfer/seed-2/checkpoint-3000.npz"
+  },
+  {
+    "condition": "n4-lower-epsilon",
+    "seed": 3,
+    "model": "results/n4-finetune-exploration/linear-transfer/seed-3/checkpoint-3500.npz"
+  },
+  {
+    "condition": "n4-lower-epsilon",
+    "seed": 4,
+    "model": "results/n4-finetune-exploration/linear-transfer/seed-4/checkpoint-2500.npz"
+  }
+]

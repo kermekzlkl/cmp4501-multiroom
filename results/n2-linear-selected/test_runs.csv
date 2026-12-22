@@ -1,0 +1,11 @@
+condition,seed,success_rate,mean_return,mean_steps
+linear-shaped,0,0.77,0.6428750000000001,14.85
+linear-shaped,1,1.0,0.8319250000000001,7.47
+linear-shaped,2,0.84,0.6813749999999998,13.45
+linear-shaped,3,0.84,0.690375,13.05
+linear-shaped,4,0.92,0.76295,10.18
+random,0,0.06,0.033225,38.79
+random,1,0.1,0.041949999999999994,38.58
+random,2,0.03,0.015375000000000002,39.45
+random,3,0.04,0.0157,39.48
+random,4,0.07,0.016675,39.57

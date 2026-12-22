@@ -1,0 +1,3 @@
+condition,success_rate_mean,success_rate_std,mean_return_mean,mean_return_std,mean_steps_mean,mean_steps_std
+dqn-shaped,0.45200000000000007,0.15302287410710858,0.27573500000000006,0.08987277062603558,89.262,9.963630663568374
+random,0.0,0.0,0.0,0.0,120.0,0.0

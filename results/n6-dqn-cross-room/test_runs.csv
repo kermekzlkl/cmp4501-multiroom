@@ -1,0 +1,16 @@
+env,condition,seed,model,success_rate,mean_return,mean_steps
+MiniGrid-MultiRoom-N2-S4-v0,n6-dqn,0,results/n6-dqn/dqn-shaped/seed-0/best-model.npz,0.84,0.69735,12.74
+MiniGrid-MultiRoom-N2-S4-v0,n6-dqn,1,results/n6-dqn/dqn-shaped/seed-1/best-model.npz,1.0,0.8231499999999998,7.86
+MiniGrid-MultiRoom-N2-S4-v0,n6-dqn,2,results/n6-dqn/dqn-shaped/seed-2/best-model.npz,0.67,0.5662750000000001,17.81
+MiniGrid-MultiRoom-N2-S4-v0,n6-dqn,3,results/n6-dqn/dqn-shaped/seed-3/best-model.npz,0.83,0.700175,12.57
+MiniGrid-MultiRoom-N2-S4-v0,n6-dqn,4,results/n6-dqn/dqn-shaped/seed-4/best-model.npz,0.51,0.4321500000000001,23.06
+MiniGrid-MultiRoom-N4-S5-v1,n6-dqn,0,results/n6-dqn/dqn-shaped/seed-0/best-model.npz,0.62,0.47082500000000005,43.66
+MiniGrid-MultiRoom-N4-S5-v1,n6-dqn,1,results/n6-dqn/dqn-shaped/seed-1/best-model.npz,0.9,0.6854625,27.07
+MiniGrid-MultiRoom-N4-S5-v1,n6-dqn,2,results/n6-dqn/dqn-shaped/seed-2/best-model.npz,0.63,0.4798125,42.95
+MiniGrid-MultiRoom-N4-S5-v1,n6-dqn,3,results/n6-dqn/dqn-shaped/seed-3/best-model.npz,0.57,0.43792499999999995,46.14
+MiniGrid-MultiRoom-N4-S5-v1,n6-dqn,4,results/n6-dqn/dqn-shaped/seed-4/best-model.npz,0.61,0.4600375,44.53
+MiniGrid-MultiRoom-N6-v0,n6-dqn,0,results/n6-dqn/dqn-shaped/seed-0/best-model.npz,0.26,0.15035,103.42
+MiniGrid-MultiRoom-N6-v0,n6-dqn,1,results/n6-dqn/dqn-shaped/seed-1/best-model.npz,0.54,0.32309999999999994,84.12
+MiniGrid-MultiRoom-N6-v0,n6-dqn,2,results/n6-dqn/dqn-shaped/seed-2/best-model.npz,0.36,0.21404999999999996,96.26
+MiniGrid-MultiRoom-N6-v0,n6-dqn,3,results/n6-dqn/dqn-shaped/seed-3/best-model.npz,0.34,0.21234999999999998,96.22
+MiniGrid-MultiRoom-N6-v0,n6-dqn,4,results/n6-dqn/dqn-shaped/seed-4/best-model.npz,0.45,0.25875,91.5

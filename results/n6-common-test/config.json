@@ -1,0 +1,9 @@
+{
+  "manifest": "/tmp/cmp4501-n6-retention.json",
+  "env": [
+    "MiniGrid-MultiRoom-N6-v0"
+  ],
+  "episodes": 100,
+  "test_seed_base": 4000000000,
+  "output": "results/n6-common-test"
+}

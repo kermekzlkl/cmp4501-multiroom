@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local DQN replay/optimizer snapshots for exact training continuation.
+# Inference models, experiment metrics and videos remain reproducible artifacts.
+results/**/training-state-*.pt
+
+# Local project handoff and interrupted experiment archives.
+PROJECT_CONTEXT.md
+TASK_CHECKPOINT.md
+results/n4-pilot/
+results/**/interrupted/
+results/**/interrupted-checkpoints/
+results/**/driver.pid
+results/**/driver*.log
+results/*-service-log/

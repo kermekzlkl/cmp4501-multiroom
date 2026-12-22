@@ -1,0 +1,11 @@
+condition,seed,success_rate,mean_return,mean_steps
+dqn-shaped,0,0.93,0.7236750000000001,23.94
+dqn-shaped,1,0.78,0.6047250000000001,33.18
+dqn-shaped,2,0.58,0.44848749999999993,45.29
+dqn-shaped,3,0.75,0.5862,34.56
+dqn-shaped,4,0.69,0.5362125,38.47
+random,0,0.0,0.0,80.0
+random,1,0.0,0.0,80.0
+random,2,0.0,0.0,80.0
+random,3,0.0,0.0,80.0
+random,4,0.0,0.0,80.0

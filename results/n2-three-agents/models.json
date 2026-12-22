@@ -1,0 +1,127 @@
+[
+  {
+    "condition": "tabular-shaped",
+    "seed": 0,
+    "model": "results/n2-comparison/tabular-shaped/seed-0/model.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 0,
+    "model": "results/n2-comparison/linear-shaped/seed-0/model.npz"
+  },
+  {
+    "condition": "linear-original",
+    "seed": 0,
+    "model": "results/n2-comparison/linear-original/seed-0/model.npz"
+  },
+  {
+    "condition": "dqn-final",
+    "seed": 0,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-0/model.npz"
+  },
+  {
+    "condition": "dqn-selected",
+    "seed": 0,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-0/best-model.npz"
+  },
+  {
+    "condition": "tabular-shaped",
+    "seed": 1,
+    "model": "results/n2-comparison/tabular-shaped/seed-1/model.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 1,
+    "model": "results/n2-comparison/linear-shaped/seed-1/model.npz"
+  },
+  {
+    "condition": "linear-original",
+    "seed": 1,
+    "model": "results/n2-comparison/linear-original/seed-1/model.npz"
+  },
+  {
+    "condition": "dqn-final",
+    "seed": 1,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-1/model.npz"
+  },
+  {
+    "condition": "dqn-selected",
+    "seed": 1,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-1/best-model.npz"
+  },
+  {
+    "condition": "tabular-shaped",
+    "seed": 2,
+    "model": "results/n2-comparison/tabular-shaped/seed-2/model.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 2,
+    "model": "results/n2-comparison/linear-shaped/seed-2/model.npz"
+  },
+  {
+    "condition": "linear-original",
+    "seed": 2,
+    "model": "results/n2-comparison/linear-original/seed-2/model.npz"
+  },
+  {
+    "condition": "dqn-final",
+    "seed": 2,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-2/model.npz"
+  },
+  {
+    "condition": "dqn-selected",
+    "seed": 2,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-2/best-model.npz"
+  },
+  {
+    "condition": "tabular-shaped",
+    "seed": 3,
+    "model": "results/n2-comparison/tabular-shaped/seed-3/model.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 3,
+    "model": "results/n2-comparison/linear-shaped/seed-3/model.npz"
+  },
+  {
+    "condition": "linear-original",
+    "seed": 3,
+    "model": "results/n2-comparison/linear-original/seed-3/model.npz"
+  },
+  {
+    "condition": "dqn-final",
+    "seed": 3,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-3/model.npz"
+  },
+  {
+    "condition": "dqn-selected",
+    "seed": 3,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-3/best-model.npz"
+  },
+  {
+    "condition": "tabular-shaped",
+    "seed": 4,
+    "model": "results/n2-comparison/tabular-shaped/seed-4/model.npz"
+  },
+  {
+    "condition": "linear-shaped",
+    "seed": 4,
+    "model": "results/n2-comparison/linear-shaped/seed-4/model.npz"
+  },
+  {
+    "condition": "linear-original",
+    "seed": 4,
+    "model": "results/n2-comparison/linear-original/seed-4/model.npz"
+  },
+  {
+    "condition": "dqn-final",
+    "seed": 4,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-4/model.npz"
+  },
+  {
+    "condition": "dqn-selected",
+    "seed": 4,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-4/best-model.npz"
+  }
+]
