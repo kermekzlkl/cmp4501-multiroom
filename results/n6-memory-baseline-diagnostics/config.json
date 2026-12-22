@@ -1,0 +1,7 @@
+{
+  "manifest": "/tmp/cmp4501-memory-baseline-manifest.json",
+  "env": "MiniGrid-MultiRoom-N6-v0",
+  "episodes": 100,
+  "test_seed_base": 4200000000,
+  "output": "results/n6-memory-baseline-diagnostics"
+}

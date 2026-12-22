@@ -44,11 +44,19 @@ def run(args, condition, seed):
                "--seed", str(seed), "--eval-every", str(args.eval_every),
                "--eval-episodes", str(args.eval_episodes), "--alpha", str(args.dqn_alpha if agent == "dqn" else args.alpha),
                "--epsilon-start", str(args.epsilon_start), "--epsilon-decay", str(args.epsilon_decay), "--test-seed-base", str(args.test_seed_base),
-               "--output", str(output)]
+               "--output", str(output), "--training-seed-base", str(args.training_seed_base)]
     if shaping:
         command.append("--shaping")
+    if condition in ("dqn-memory", "dqn-memory-masked"):
+        command.append("--memory")
+    if condition.endswith("-masked"):
+        command.append("--action-mask")
     if "transfer" in condition:
-        command.extend(["--init-model", str(args.transfer_source / f"seed-{seed}" / "best-model.npz")])
+        source = args.transfer_source / f"seed-{seed}"
+        command.extend(["--init-model", str(source / "best-model.npz")])
+        if condition == "dqn-transfer-state-masked":
+            episode = json.loads((source / "best-validation.json").read_text())["episode"]
+            command.extend(["--init-training-state", str(source / f"training-state-{episode}.pt")])
     if condition.endswith("-progress"):
         command.extend(["--progress-bonus", str(args.progress_bonus)])
     if seed == args.seeds[0]:
@@ -75,8 +83,9 @@ def main():
     parser.add_argument("--epsilon-decay", type=float, default=0.998)
     parser.add_argument("--epsilon-start", type=float, default=1.0)
     parser.add_argument("--test-seed-base", type=int, default=2_000_000_000)
+    parser.add_argument("--training-seed-base", type=int, default=0)
     parser.add_argument("--select-best", action="store_true", help="Report the checkpoint selected on validation success and return")
-    parser.add_argument("--conditions", nargs="+", choices=["tabular-shaped", "linear-shaped", "linear-original", "linear-transfer", "dqn-shaped", "dqn-transfer", "dqn-transfer-progress"])
+    parser.add_argument("--conditions", nargs="+", choices=["tabular-shaped", "linear-shaped", "linear-original", "linear-transfer", "dqn-shaped", "dqn-transfer", "dqn-transfer-progress", "dqn-memory", "dqn-masked", "dqn-memory-masked", "dqn-transfer-masked", "dqn-transfer-state-masked"])
     parser.add_argument("--transfer-source", type=Path, help="Directory containing seed-N/best-model.npz files")
     parser.add_argument("--progress-bonus", type=float, default=0.05)
     parser.add_argument("--resume", action="store_true", help="Reuse completed runs and preserve interrupted attempts")
@@ -123,9 +132,11 @@ def main():
                                seed_base=args.test_seed_base, policy_seed=12345 + seed)
             rows.append({"condition": "random", "seed": seed, **metrics})
             if transfer_conditions:
-                initial_model = args.output / transfer_conditions[0] / f"seed-{seed}" / "initial-model.npz"
+                initial_model = args.output / transfer_conditions[0] / f"seed-{seed}" / "checkpoint-0.npz"
                 metrics = evaluate(env, load_agent(initial_model), args.eval_episodes, seed_base=args.test_seed_base)
                 zero_shot = "linear-zero-shot" if transfer_conditions[0].startswith("linear-") else "dqn-zero-shot"
+                if transfer_conditions[0].endswith("-masked"):
+                    zero_shot = "dqn-masked-zero-shot"
                 rows.append({"condition": zero_shot, "seed": seed, **metrics})
     finally:
         env.close()

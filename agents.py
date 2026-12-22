@@ -4,7 +4,7 @@ from collections import defaultdict
 
 import numpy as np
 from minigrid.core.actions import Actions
-from minigrid.core.constants import OBJECT_TO_IDX, STATE_TO_IDX
+from minigrid.core.constants import DIR_TO_VEC, OBJECT_TO_IDX, STATE_TO_IDX
 
 
 # MultiRoom needs navigation and door activation only.
@@ -24,6 +24,41 @@ def encode_observation(observation):
     objects[doors & opened] = OPEN_DOOR
     objects[doors & ~opened] = CLOSED_DOOR
     return objects
+
+
+class EpisodicVisitMemory:
+    """Track visited cells relative to the episode's starting position."""
+
+    # MiniGrid images use (x, y), with the agent at (3, 6).
+    offsets = tuple(
+        tuple((int((6-y)*dx - (x-3)*dy), int((6-y)*dy + (x-3)*dx))
+              for x in range(7) for y in range(7))
+        for dx, dy in DIR_TO_VEC
+    )
+
+    def __init__(self):
+        self.position = (0, 0)
+        self.visits = {self.position: 1}
+
+    def advance(self, action, previous_observation):
+        if ACTIONS[action] != Actions.forward:
+            return
+        front_object, _, door_state = previous_observation["image"][3, 5]
+        moved = front_object in (OBJECT_TO_IDX["empty"], OBJECT_TO_IDX["goal"]) or (
+            front_object == OBJECT_TO_IDX["door"] and door_state == STATE_TO_IDX["open"]
+        )
+        if moved:
+            dx, dy = DIR_TO_VEC[int(previous_observation["direction"])]
+            x, y = self.position
+            self.position = (x + int(dx), y + int(dy))
+            self.visits[self.position] = min(3, self.visits.get(self.position, 0) + 1)
+
+    def encode(self, observation):
+        x, y = self.position
+        offsets = self.offsets[int(observation["direction"])]
+        counts = np.fromiter((self.visits.get((x+dx, y+dy), 0) for dx, dy in offsets),
+                             dtype=np.uint8, count=49)
+        return np.concatenate((encode_observation(observation).ravel(), counts))
 
 
 def linear_features(state):
@@ -70,7 +105,12 @@ def load_agent(path, alpha=0.1, gamma=0.99):
     with np.load(path, allow_pickle=False) as data:
         if "dqn_version" in data.files:
             from dqn import DQNAgent
-            agent = DQNAgent(alpha=alpha, gamma=gamma)
+            agent = DQNAgent(
+                alpha=alpha,
+                gamma=gamma,
+                memory=(int(data["dqn_version"]) == 2),
+                action_mask=bool(data.get("dqn_action_mask", False)),
+            )
             agent.load_policy(data)
         elif "weights" in data.files:
             agent = LinearQAgent(alpha=alpha, gamma=gamma)
@@ -82,10 +122,22 @@ def load_agent(path, alpha=0.1, gamma=0.99):
     return agent
 
 
+def navigation_action_mask(states):
+    """Valid navigation actions from encoded local front cells (batch of flat states)."""
+    front = states[:, 3 * 7 + 5]
+    valid = np.ones((len(states), len(ACTIONS)), dtype=bool)
+    valid[:, 2] = np.isin(front, (OBJECT_TO_IDX["empty"], OBJECT_TO_IDX["goal"], OPEN_DOOR))
+    valid[:, 3] = front == CLOSED_DOOR
+    return valid
+
+
 def choose_action(agent, state, epsilon, rng):
     """Epsilon-greedy, with random tie-breaking among equally valued actions."""
+    valid = navigation_action_mask(state.reshape(1, -1))[0] if getattr(agent, "action_mask", False) else None
     if rng.random() < epsilon:
-        return int(rng.integers(len(ACTIONS)))
+        return int(rng.choice(np.flatnonzero(valid))) if valid is not None else int(rng.integers(len(ACTIONS)))
     values = agent.values(state)
+    if valid is not None:
+        values = np.where(valid, values, -np.inf)
     best = np.flatnonzero(values == values.max())
     return int(rng.choice(best))

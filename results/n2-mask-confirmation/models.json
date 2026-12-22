@@ -1,0 +1,62 @@
+[
+  {
+    "condition": "dqn-reactive",
+    "seed": 0,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-0/checkpoint-1000.npz",
+    "masked": false
+  },
+  {
+    "condition": "dqn-reactive",
+    "seed": 1,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-1/checkpoint-1000.npz",
+    "masked": false
+  },
+  {
+    "condition": "dqn-reactive",
+    "seed": 2,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-2/checkpoint-2000.npz",
+    "masked": false
+  },
+  {
+    "condition": "dqn-reactive",
+    "seed": 3,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-3/checkpoint-2000.npz",
+    "masked": false
+  },
+  {
+    "condition": "dqn-reactive",
+    "seed": 4,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-4/checkpoint-1000.npz",
+    "masked": false
+  },
+  {
+    "condition": "dqn-masked",
+    "seed": 0,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-0/checkpoint-1000.npz",
+    "masked": true
+  },
+  {
+    "condition": "dqn-masked",
+    "seed": 1,
+    "model": "results/n2-dqn-pilot/dqn-shaped/seed-1/checkpoint-1000.npz",
+    "masked": true
+  },
+  {
+    "condition": "dqn-masked",
+    "seed": 2,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-2/checkpoint-2000.npz",
+    "masked": true
+  },
+  {
+    "condition": "dqn-masked",
+    "seed": 3,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-3/checkpoint-2000.npz",
+    "masked": true
+  },
+  {
+    "condition": "dqn-masked",
+    "seed": 4,
+    "model": "results/n2-dqn-extra/dqn-shaped/seed-4/checkpoint-1000.npz",
+    "masked": true
+  }
+]

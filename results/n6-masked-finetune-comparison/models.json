@@ -1,0 +1,74 @@
+[
+  {
+    "condition": "pretrained-rescue",
+    "seed": 0,
+    "model": "results/n6-dqn/dqn-shaped/seed-0/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "pretrained-rescue",
+    "seed": 1,
+    "model": "results/n6-dqn/dqn-shaped/seed-1/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "pretrained-rescue",
+    "seed": 2,
+    "model": "results/n6-dqn/dqn-shaped/seed-2/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "weights-reset-final-rescue",
+    "seed": 0,
+    "model": "results/n6-masked-finetune/dqn-transfer-masked/seed-0/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "weights-reset-final-rescue",
+    "seed": 1,
+    "model": "results/n6-masked-finetune/dqn-transfer-masked/seed-1/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "weights-reset-final-rescue",
+    "seed": 2,
+    "model": "results/n6-masked-finetune/dqn-transfer-masked/seed-2/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "full-state-final-rescue",
+    "seed": 0,
+    "model": "results/n6-masked-finetune/dqn-transfer-state-masked/seed-0/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "full-state-final-rescue",
+    "seed": 1,
+    "model": "results/n6-masked-finetune/dqn-transfer-state-masked/seed-1/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "full-state-final-rescue",
+    "seed": 2,
+    "model": "results/n6-masked-finetune/dqn-transfer-state-masked/seed-2/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  }
+]

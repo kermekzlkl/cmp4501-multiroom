@@ -13,7 +13,7 @@ import gymnasium as gym
 import minigrid  # Registers environments.
 import numpy as np
 
-from agents import ACTIONS, LinearQAgent, TabularQAgent, choose_action, encode_observation, load_agent
+from agents import ACTIONS, EpisodicVisitMemory, LinearQAgent, TabularQAgent, choose_action, encode_observation, load_agent
 
 
 def goal_distances(env):
@@ -37,7 +37,12 @@ def goal_distances(env):
 
 def run_episode(env, agent, seed, rng, epsilon, training=False, shaping=False, frame_callback=None, progress_bonus=0.0):
     obs, _ = env.reset(seed=seed)
-    state = encode_observation(obs)
+    uses_memory = getattr(agent, "memory", False)
+    rescue_after = getattr(agent, "rescue_after", 0)
+    rescue_epsilon = getattr(agent, "rescue_epsilon", 0.5)
+    memory = EpisodicVisitMemory() if uses_memory or rescue_after else None
+    state = memory.encode(obs) if uses_memory else encode_observation(obs)
+    steps_without_discovery = 0
     if frame_callback is not None:
         frame_callback(env.render())
     visited = {tuple(env.unwrapped.agent_pos)}
@@ -46,14 +51,22 @@ def run_episode(env, agent, seed, rng, epsilon, training=False, shaping=False, f
     opened = set()
     total_reward, steps = 0.0, 0
     while True:
-        action = choose_action(agent, state, epsilon, rng)
+        current_epsilon = max(epsilon, rescue_epsilon) if rescue_after and steps_without_discovery >= rescue_after else epsilon
+        action = choose_action(agent, state, current_epsilon, rng)
         front_pos = tuple(env.unwrapped.front_pos)
         door = env.unwrapped.grid.get(*front_pos)
         was_closed = door is not None and door.type == "door" and not door.is_open
+        previous_obs = obs
         obs, reward, terminated, truncated, _ = env.step(ACTIONS[action])
         if frame_callback is not None:
             frame_callback(env.render())
-        next_state = encode_observation(obs)
+        if memory is not None:
+            previous_position = memory.position
+            memory.advance(action, previous_obs)
+            if rescue_after:
+                discovered = memory.position != previous_position and memory.visits[memory.position] == 1
+                steps_without_discovery = 0 if discovered else steps_without_discovery + 1
+        next_state = memory.encode(obs) if uses_memory else encode_observation(obs)
         done = terminated or truncated
         learning_reward = reward
         if training and shaping:
@@ -118,7 +131,7 @@ def save_video(frames, output):
 def train(args):
     if args.agent == "dqn":
         from dqn import DQNAgent
-        agent = DQNAgent(alpha=args.alpha, gamma=args.gamma, seed=args.seed)
+        agent = DQNAgent(alpha=args.alpha, gamma=args.gamma, seed=args.seed, memory=args.memory, action_mask=args.action_mask)
     else:
         agent_class = TabularQAgent if args.agent == "tabular" else LinearQAgent
         agent = agent_class(alpha=args.alpha, gamma=args.gamma)
@@ -129,6 +142,10 @@ def train(args):
         if args.agent == "dqn":
             agent.network.load_state_dict(pretrained.network.state_dict())
             agent.target.load_state_dict(agent.network.state_dict())
+            if args.init_training_state is not None:
+                agent.load_training_state(args.init_training_state)
+                for group in agent.optimizer.param_groups:
+                    group["lr"] = args.alpha
         else:
             if pretrained.weights.shape != agent.weights.shape or not np.isfinite(pretrained.weights).all():
                 raise ValueError("Initial model is incompatible with this agent")
@@ -194,7 +211,7 @@ def train(args):
         for episode in range(start_episode, args.episodes + 1):
             if episode > 0:
                 epsilon = max(args.epsilon_min, args.epsilon_start * args.epsilon_decay ** (episode - 1))
-                layout_seed = int(layout_rng.integers(1_000_000_000))
+                layout_seed = int(layout_rng.integers(args.training_seed_base, args.training_seed_base + 1_000_000_000))
                 run_episode(env, agent, layout_seed, rng, epsilon, training=True, shaping=args.shaping,
                             progress_bonus=args.progress_bonus)
             is_milestone = episode in (0, args.episodes // 2, args.episodes)
@@ -262,14 +279,24 @@ def main():
     parser.add_argument("--eval-every", type=int, default=500)
     parser.add_argument("--eval-episodes", type=int, default=100)
     parser.add_argument("--shaping", action="store_true")
+    parser.add_argument("--memory", action="store_true", help="Use egocentric episodic visit counts with DQN")
+    parser.add_argument("--action-mask", action="store_true", help="Mask nonproductive navigation actions during DQN training and evaluation")
     parser.add_argument("--record-videos", action="store_true")
     parser.add_argument("--video-seed", type=int, default=1_000_000_000)
     parser.add_argument("--test-seed-base", type=int, default=2_000_000_000)
     parser.add_argument("--init-model", type=Path, help="Pretrained linear or DQN weights")
+    parser.add_argument("--init-training-state", type=Path, help="Matching local DQN replay/optimizer/target checkpoint")
+    parser.add_argument("--training-seed-base", type=int, default=0, help="Start of the billion-layout training seed range")
     parser.add_argument("--progress-bonus", type=float, default=0.0, help="Reward coefficient for reducing shortest-path distance")
     parser.add_argument("--resume-run", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if (args.memory or args.action_mask) and args.agent != "dqn":
+        parser.error("--memory and --action-mask require --agent dqn")
+    if args.init_training_state is not None and (args.agent != "dqn" or args.init_model is None):
+        parser.error("--init-training-state requires DQN and --init-model")
+    if args.training_seed_base < 0:
+        parser.error("training seed base must be nonnegative")
     if args.init_model is not None and args.agent == "tabular":
         parser.error("--init-model requires --agent linear or dqn")
     if not np.isfinite(args.progress_bonus) or args.progress_bonus < 0:

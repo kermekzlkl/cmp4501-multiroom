@@ -89,6 +89,27 @@
     <p>Progress-bonus fine-tuning selected the pretrained model for every seed because no later validation score improved. All five final policies timed out on every test layout.</p>
     <div class="figures"><figure><img src="results/n6-progress-finetune/learning_curves.png" alt="Validation learning curves for standard and progress-bonus N6 fine-tuning"><figcaption>Validation performance across additional training episodes.</figcaption></figure><figure><img src="results/n6-progress-finetune/test_success.png" alt="Selected checkpoint test success for pretrained and fine-tuned N6 agents"><figcaption>Selected checkpoint performance on the fresh test set.</figcaption></figure></div>
   </section>
+  <section>
+    <h2>Action masking</h2>
+    <p>Restricting navigation choices using only the visible front cell improved existing policies on fresh paired test layouts. N6 DQN success increased from 43.6% to 72.0% across five seeds, without updating model weights.</p>
+    <figure><img src="results/mask-analysis/comparison.png" alt="Original and observation-masked test success across all room counts"><figcaption>Fresh matched test layouts, five training seeds per model family.</figcaption></figure>
+    <div class="figures" style="margin-top: 16px"><figure><video controls preload="metadata" playsinline src="results/n6-mask-confirmation/videos/original.mp4"></video><figcaption>Selected illustrative layout · original policy timeout</figcaption></figure><figure><video controls preload="metadata" playsinline src="results/n6-mask-confirmation/videos/masked.mp4"></video><figcaption>Same layout and DQN weights · masked policy reaches goal in 58 steps</figcaption></figure></div>
+  </section>
+  <section>
+    <h2>Stagnation-triggered exploration</h2>
+    <p>Starting from the same saved models, the agent temporarily explores when six steps fail to discover a new cell. Its visit history is estimated from its own observations and actions.</p>
+    <div class="table-wrap"><table><thead><tr><th>Environment</th><th>Original DQN</th><th>Action mask</th><th>Mask + rescue</th></tr></thead><tbody>
+      <tr><td>Two rooms</td><td>71.6%</td><td>78.6%</td><td>86.6%</td></tr>
+      <tr><td>Four rooms</td><td>73.6%</td><td>85.0%</td><td>93.4%</td></tr>
+      <tr><td>Six rooms</td><td>45.2%</td><td>70.8%</td><td>86.4%</td></tr>
+    </tbody></table></div>
+    <figure><img src="results/rescue-analysis/comparison.png" alt="Original DQN versus action masking and stagnation rescue on two, four and six rooms"><figcaption>Five training seeds, 100 fresh test layouts per seed. The best tuned two-room linear policy reaches 94.4% mean success with these interventions.</figcaption></figure>
+  </section>
+  <section>
+    <h2>Additional training experiments</h2>
+    <p>Three-seed N6 training pilots tested episodic visit input, action-masked DQN from scratch, and fine-tuning with reset or preserved replay and optimizer state. The original pretrained DQN, combined with action masking and stagnation rescue, remained the strongest evaluated policy.</p>
+    <div class="figures"><figure><img src="results/n6-masked-training/learning_curves.png" alt="Validation curves for action-masked DQN trained from scratch"><figcaption>Masked learning from scratch.</figcaption></figure><figure><img src="results/n6-masked-finetune/learning_curves.png" alt="Fine-tuning validation curves with and without preserved training state"><figcaption>Matched masked fine-tuning; both conditions selected the starting model.</figcaption></figure></div>
+  </section>
   <section id="videos">
     <h2>Agent videos</h2>
     <p>Rollouts of the same four-room validation layout with the DQN agent before training, midway through learning and at the final stage. The selected example uses training seed 0.</p>

@@ -1,0 +1,8 @@
+{
+  "manifest": "/tmp/cmp4501-n4-linear-mask-confirm.json",
+  "env": "MiniGrid-MultiRoom-N4-S5-v1",
+  "episodes": 100,
+  "test_seed_base": 4300000000,
+  "output": "results/n4-linear-mask-confirmation",
+  "mask_impossible": false
+}

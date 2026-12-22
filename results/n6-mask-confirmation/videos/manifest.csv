@@ -1,0 +1,3 @@
+condition,training_seed,layout_seed,return,steps,file
+original,0,4300000000,0.0,120,original.mp4
+masked,0,4300000000,0.565,58,masked.mp4

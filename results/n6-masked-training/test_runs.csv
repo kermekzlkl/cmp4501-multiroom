@@ -1,0 +1,7 @@
+condition,seed,success_rate,mean_return,mean_steps
+dqn-masked,0,0.32,0.208475,96.47
+dqn-masked,1,0.35,0.218375,95.55
+dqn-masked,2,0.37,0.22015,95.58
+random,0,0.0,0.0,120.0
+random,1,0.0,0.0,120.0
+random,2,0.0,0.0,120.0

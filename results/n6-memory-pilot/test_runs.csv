@@ -1,0 +1,7 @@
+condition,seed,success_rate,mean_return,mean_steps
+dqn-memory,0,0.0,0.0,120.0
+dqn-memory,1,0.0,0.0,120.0
+dqn-memory,2,0.0,0.0,120.0
+random,0,0.0,0.0,120.0
+random,1,0.0,0.0,120.0
+random,2,0.0,0.0,120.0

@@ -7,25 +7,28 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from agents import ACTIONS, N_OBJECT_TYPES
+from agents import ACTIONS, N_OBJECT_TYPES, navigation_action_mask
 
 
 class DQNAgent:
     """A small MLP using the same local categorical features as linear Q-learning."""
 
-    def __init__(self, alpha=0.001, gamma=0.99, seed=0):
+    def __init__(self, alpha=0.001, gamma=0.99, seed=0, memory=False, action_mask=False):
         torch.set_num_threads(1)
         torch.manual_seed(seed)
         self.gamma = gamma
+        self.memory = memory
+        self.action_mask = action_mask
+        input_size = 1 + 49 * N_OBJECT_TYPES + (49 if memory else 0)
         self.rng = np.random.default_rng(seed)
-        self.network = nn.Sequential(nn.Linear(1 + 49 * N_OBJECT_TYPES, 64), nn.ReLU(),
+        self.network = nn.Sequential(nn.Linear(input_size, 64), nn.ReLU(),
                                      nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, len(ACTIONS)))
-        self.target = nn.Sequential(nn.Linear(1 + 49 * N_OBJECT_TYPES, 64), nn.ReLU(),
+        self.target = nn.Sequential(nn.Linear(input_size, 64), nn.ReLU(),
                                     nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, len(ACTIONS)))
         self.target.load_state_dict(self.network.state_dict())
         self.optimizer = torch.optim.Adam(self.network.parameters(), lr=alpha)
         self.capacity = 20_000
-        self.states = np.zeros((self.capacity, 49), dtype=np.uint8)
+        self.states = np.zeros((self.capacity, 98 if memory else 49), dtype=np.uint8)
         self.next_states = np.zeros_like(self.states)
         self.actions = np.zeros(self.capacity, dtype=np.int64)
         self.rewards = np.zeros(self.capacity, dtype=np.float32)
@@ -37,12 +40,16 @@ class DQNAgent:
         self.update_every = 4
         self.target_every = 1000
 
-    @staticmethod
-    def features(states):
-        cells = torch.as_tensor(states.reshape(-1, 49), dtype=torch.long)
+    def features(self, states):
+        states = states.reshape(-1, 98 if self.memory else 49)
+        cells = torch.as_tensor(states[:, :49], dtype=torch.long)
         one_hot = F.one_hot(cells, num_classes=N_OBJECT_TYPES).flatten(1).float()
         bias = torch.ones((len(cells), 1), dtype=torch.float32)
-        return torch.cat((bias, one_hot), dim=1) / np.sqrt(50)
+        features = torch.cat((bias, one_hot), dim=1)
+        if self.memory:
+            visits = torch.as_tensor(states[:, 49:], dtype=torch.float32) / 3.0
+            features = torch.cat((features, visits), dim=1)
+        return features / np.sqrt(50)
 
     def values(self, state):
         with torch.no_grad():
@@ -66,7 +73,11 @@ class DQNAgent:
             dones = torch.from_numpy(self.dones[indices])
             predictions = self.network(states).gather(1, actions[:, None]).squeeze(1)
             with torch.no_grad():
-                targets = rewards + self.gamma * (1.0 - dones) * self.target(next_states).max(dim=1).values
+                next_values = self.target(next_states)
+                if self.action_mask:
+                    valid = torch.from_numpy(navigation_action_mask(self.next_states[indices]))
+                    next_values = next_values.masked_fill(~valid, -torch.inf)
+                targets = rewards + self.gamma * (1.0 - dones) * next_values.max(dim=1).values
             loss = F.smooth_l1_loss(predictions, targets)
             self.optimizer.zero_grad()
             loss.backward()
@@ -77,10 +88,12 @@ class DQNAgent:
 
     def save_policy(self, path):
         arrays = {key: tensor.detach().numpy() for key, tensor in self.network.state_dict().items()}
-        np.savez_compressed(path, dqn_version=np.array(1), **arrays)
+        if self.action_mask:
+            arrays["dqn_action_mask"] = np.array(True)
+        np.savez_compressed(path, dqn_version=np.array(2 if self.memory else 1), **arrays)
 
     def load_policy(self, data):
-        if int(data["dqn_version"]) != 1:
+        if int(data["dqn_version"]) != (2 if self.memory else 1):
             raise ValueError("Unsupported DQN model version")
         state = {key: torch.from_numpy(data[key]) for key in self.network.state_dict()}
         self.network.load_state_dict(state)

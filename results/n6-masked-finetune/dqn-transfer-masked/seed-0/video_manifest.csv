@@ -1,0 +1,4 @@
+episode,layout_seed,return,steps,file
+0,1000000000,0.48250000000000004,69,videos/episode-0.mp4
+750,1000000000,0.0,120,videos/episode-750.mp4
+1500,1000000000,0.0,120,videos/episode-1500.mp4

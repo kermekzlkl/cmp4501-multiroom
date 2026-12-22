@@ -18,6 +18,12 @@ LABELS = {
     "linear-transfer": "Linear Q (curriculum)",
     "linear-zero-shot": "Linear Q (zero-shot)",
     "dqn-shaped": "DQN + shaping",
+    "dqn-memory": "DQN + episodic visit memory",
+    "dqn-masked": "DQN + action masking",
+    "dqn-memory-masked": "DQN + memory and action masking",
+    "dqn-transfer-masked": "Masked DQN fine-tuning (weights)",
+    "dqn-transfer-state-masked": "Masked DQN fine-tuning (full state)",
+    "dqn-masked-zero-shot": "Masked DQN before fine-tuning",
     "dqn-transfer": "DQN continued training",
     "dqn-transfer-progress": "DQN + progress shaping",
     "dqn-zero-shot": "DQN before fine-tuning",
@@ -39,7 +45,7 @@ def main():
     env_id = json.loads(config.read_text())["env"]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), constrained_layout=True)
     for condition, label in LABELS.items():
-        if condition in ("random", "linear-zero-shot", "dqn-zero-shot"):
+        if condition in ("random", "linear-zero-shot", "dqn-zero-shot", "dqn-masked-zero-shot"):
             continue
         runs = [read_rows(path) for path in sorted((root / condition).glob("seed-*/evaluation.csv"))]
         if not runs:

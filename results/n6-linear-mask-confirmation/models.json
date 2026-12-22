@@ -1,0 +1,122 @@
+[
+  {
+    "condition": "linear-direct",
+    "seed": 0,
+    "model": "results/n6-curriculum/linear-shaped/seed-0/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-direct",
+    "seed": 1,
+    "model": "results/n6-curriculum/linear-shaped/seed-1/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-direct",
+    "seed": 2,
+    "model": "results/n6-curriculum/linear-shaped/seed-2/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-direct",
+    "seed": 3,
+    "model": "results/n6-curriculum/linear-shaped/seed-3/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-direct",
+    "seed": 4,
+    "model": "results/n6-curriculum/linear-shaped/seed-4/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-direct-masked",
+    "seed": 0,
+    "model": "results/n6-curriculum/linear-shaped/seed-0/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-direct-masked",
+    "seed": 1,
+    "model": "results/n6-curriculum/linear-shaped/seed-1/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-direct-masked",
+    "seed": 2,
+    "model": "results/n6-curriculum/linear-shaped/seed-2/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-direct-masked",
+    "seed": 3,
+    "model": "results/n6-curriculum/linear-shaped/seed-3/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-direct-masked",
+    "seed": 4,
+    "model": "results/n6-curriculum/linear-shaped/seed-4/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-curriculum",
+    "seed": 0,
+    "model": "results/n6-curriculum/linear-transfer/seed-0/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-curriculum",
+    "seed": 1,
+    "model": "results/n6-curriculum/linear-transfer/seed-1/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-curriculum",
+    "seed": 2,
+    "model": "results/n6-curriculum/linear-transfer/seed-2/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-curriculum",
+    "seed": 3,
+    "model": "results/n6-curriculum/linear-transfer/seed-3/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-curriculum",
+    "seed": 4,
+    "model": "results/n6-curriculum/linear-transfer/seed-4/best-model.npz",
+    "masked": false
+  },
+  {
+    "condition": "linear-curriculum-masked",
+    "seed": 0,
+    "model": "results/n6-curriculum/linear-transfer/seed-0/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-curriculum-masked",
+    "seed": 1,
+    "model": "results/n6-curriculum/linear-transfer/seed-1/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-curriculum-masked",
+    "seed": 2,
+    "model": "results/n6-curriculum/linear-transfer/seed-2/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-curriculum-masked",
+    "seed": 3,
+    "model": "results/n6-curriculum/linear-transfer/seed-3/best-model.npz",
+    "masked": true
+  },
+  {
+    "condition": "linear-curriculum-masked",
+    "seed": 4,
+    "model": "results/n6-curriculum/linear-transfer/seed-4/best-model.npz",
+    "masked": true
+  }
+]

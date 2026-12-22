@@ -1,0 +1,74 @@
+[
+  {
+    "condition": "memory-final",
+    "seed": 0,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-0/model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "memory-final",
+    "seed": 1,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-1/model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "memory-final",
+    "seed": 2,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-2/model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "memory-final-masked",
+    "seed": 0,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-0/model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "memory-final-masked",
+    "seed": 1,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-1/model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "memory-final-masked",
+    "seed": 2,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-2/model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "memory-final-masked-rescue",
+    "seed": 0,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-0/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "memory-final-masked-rescue",
+    "seed": 1,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-1/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "memory-final-masked-rescue",
+    "seed": 2,
+    "model": "results/n6-memory-pilot/dqn-memory/seed-2/model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  }
+]

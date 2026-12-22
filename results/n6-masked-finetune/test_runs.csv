@@ -1,0 +1,13 @@
+condition,seed,success_rate,mean_return,mean_steps
+dqn-transfer-masked,0,0.54,0.314625,85.25
+dqn-transfer-masked,1,0.82,0.4893999999999999,65.68
+dqn-transfer-masked,2,0.76,0.457075,69.19
+dqn-transfer-state-masked,0,0.54,0.314625,85.25
+dqn-transfer-state-masked,1,0.82,0.4893999999999999,65.68
+dqn-transfer-state-masked,2,0.76,0.457075,69.19
+random,0,0.0,0.0,120.0
+dqn-masked-zero-shot,0,0.54,0.314625,85.25
+random,1,0.0,0.0,120.0
+dqn-masked-zero-shot,1,0.82,0.4893999999999999,65.68
+random,2,0.0,0.0,120.0
+dqn-masked-zero-shot,2,0.76,0.457075,69.19

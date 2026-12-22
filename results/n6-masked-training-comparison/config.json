@@ -1,0 +1,9 @@
+{
+  "manifest": "/tmp/cmp4501-masked-training-comparison.json",
+  "env": "MiniGrid-MultiRoom-N6-v0",
+  "episodes": 100,
+  "test_seed_base": 4400000000,
+  "policy_seed": 12345,
+  "output": "results/n6-masked-training-comparison",
+  "mask_impossible": false
+}

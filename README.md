@@ -362,8 +362,120 @@ DQN reached the validation threshold earlier on N2 and N4 under these settings. 
 
 [Common-seed matrix data](results/final-analysis/cross-room-summary.csv) · [Threshold data](results/final-analysis/threshold-50.csv) · [N6 DQN test runs](results/n6-dqn/test_runs.csv)
 
+## Observation-based action masking
+
+A trajectory diagnostic on the original N6 DQN (three training seeds and 100 fresh layouts each, beginning at 4,200,000,000) showed that its 172 failures spent a mean longest streak of 91.4 steps without reaching a new cell. The original reactive policies can select forward into an obstacle or repeatedly toggle a door or another cell. We evaluated a deterministic navigation affordance mask using only the encoded front cell. Both turn actions remain available; forward is available for an empty cell, open door or goal; toggle is available for a closed door. Closing open doors is excluded because it is unnecessary for the MultiRoom goal. This changes the action-selection policy and does not use global coordinates or the goal location.
+
+In the three-seed N6 pilot, the original DQN scored 42.7% and the inference-only masked DQN scored 75.7% on identical layouts. To confirm this result, we evaluated all five existing policy checkpoints from each family on a separate set of 100 layouts per model, beginning at 4,300,000,000. We kept the saved weights fixed and applied the mask only to action selection. All results below use the original environment rewards.
+
+| Environment | Policy | Original success (%) | Masked success (%) | Mean gain (percentage points) |
+|---|---|---:|---:|---:|
+| N2 | Tuned linear Q | 89.2 ± 6.6 | 89.2 ± 6.6 | 0.0 |
+| N2 | DQN | 72.4 ± 14.1 | 79.0 ± 13.8 | +6.6 |
+| N4 | Direct linear Q | 64.4 ± 10.9 | 80.2 ± 13.5 | +15.8 |
+| N4 | Curriculum linear Q | 56.8 ± 7.5 | 78.2 ± 9.8 | +21.4 |
+| N4 | DQN | 71.2 ± 8.5 | 81.6 ± 4.7 | +10.4 |
+| N6 | Direct linear Q | 21.0 ± 5.3 | 38.2 ± 11.7 | +17.2 |
+| N6 | Curriculum linear Q | 24.0 ± 8.6 | 49.2 ± 16.6 | +25.2 |
+| N6 | DQN | 43.6 ± 7.9 | 72.0 ± 7.6 | +28.4 |
+
+![Paired action-mask comparison](results/mask-analysis/comparison.png)
+
+The masked N6 DQN improved every training seed, with successes of 69%, 79%, 73%, 80% and 59%. The largest mean improvement occurred on the most difficult environment. Action masking integrates navigation knowledge into the policy, so these results form a separate intervention experiment alongside the earlier unconstrained-action comparisons. Since the tuned two-room linear agents already avoided these actions on the test layouts, masking left their scores unchanged.
+
+Reproduce the paired diagnostics and the comparison figure using the retained model manifests:
+
+```bash
+python diagnose.py --manifest results/n6-mask-confirmation/models.json --env MiniGrid-MultiRoom-N6-v0 --test-seed-base 4300000000 --output results/new-n6-mask-confirmation
+python evaluate.py --model results/n6-dqn/dqn-shaped/seed-0/best-model.npz --env MiniGrid-MultiRoom-N6-v0 --test-seed-base 4300000000 --action-mask
+python analyze_mask.py --output results/new-mask-analysis
+```
+
+[Paired summary](results/mask-analysis/summary.csv) · [N2 DQN raw diagnostics](results/n2-mask-confirmation/episodes.csv) · [N4 DQN raw diagnostics](results/n4-mask-confirmation/episodes.csv) · [N6 DQN raw diagnostics](results/n6-mask-confirmation/episodes.csv) · [N6 linear raw diagnostics](results/n6-linear-mask-confirmation/episodes.csv) · [Illustrative paired rollout videos](results/n6-mask-confirmation/videos/manifest.csv). The video layout was selected from the test set to illustrate an original-policy timeout and masked-policy success in 58 steps, rather than to estimate average performance.
+
+### Stagnation-triggered exploration at inference
+
+We further tested an episodic progress heuristic. A relative visited-cell map is initialized at the agent's starting position. The agent estimates its own movement from the observed heading, chosen forward action and visible front-cell traversability. When six consecutive steps discover no new cell, it temporarily uses epsilon 0.5 to sample from the allowable actions; discovery resets the counter and greedy masked action selection resumes. The heuristic uses local observations and action history, with no shortest path or goal coordinates. It changes inference behavior while keeping learned weights fixed.
+
+On the exploratory three-seed N6 set at 4,200,000,000, thresholds of 6, 10 and 16 steps at epsilon 0.5 achieved 88.7%, 88.7% and 87.0% respectively. We selected six steps because it had lower between-seed variation among the tied best means. On the separate confirmation layouts beginning at 4,500,000,000 (100 episodes per model, five training seeds, policy RNG seed 12345), the results were:
+
+| Environment | Original DQN (%) | Masked DQN (%) | Mask + temporary exploration (%) |
+|---|---:|---:|---:|
+| N2 | 71.6 ± 15.1 | 78.6 ± 13.8 | 86.6 ± 9.0 |
+| N4 | 73.6 ± 10.8 | 85.0 ± 5.8 | 93.4 ± 4.6 |
+| N6 | 45.2 ± 12.6 | 70.8 ± 10.7 | 86.4 ± 9.0 |
+
+The five N6 policies individually achieved 80%, 94%, 91%, 95% and 72%. The N4 policies achieved 100%, 98%, 90%, 89% and 90%. The tuned N2 linear policies reached 94.4 ± 5.0% with masking and temporary exploration (minimum 85%), compared with 93.0 ± 6.4% with masking alone on the same layouts. The N6 DQN mean improvement over the original policy is 41.2 percentage points, and mean episode length dropped from 89.74 to 66.83 steps. The evaluation includes a stochastic inference policy; the quoted results use the stated policy RNG seed. A further check with 100 new layouts per model starting at 4,700,000,000 and policy RNG seed 67890 achieved 88.6 ± 6.5% on N6 (five seed scores: 92%, 93%, 89%, 93%, and 76%). These experiments demonstrate the benefit of domain-informed policy intervention and episodic information under the tested seeds.
+
+![Stagnation-triggered exploration comparison](results/rescue-analysis/comparison.png)
+
+```bash
+python diagnose.py --manifest results/n6-rescue-confirmation/models.json --env MiniGrid-MultiRoom-N6-v0 --test-seed-base 4500000000 --output results/new-n6-rescue-confirmation
+python evaluate.py --model results/n6-dqn/dqn-shaped/seed-0/best-model.npz --env MiniGrid-MultiRoom-N6-v0 --test-seed-base 4500000000 --action-mask --rescue-after 6 --rescue-epsilon 0.5
+python analyze_rescue.py --output results/new-rescue-analysis
+```
+
+[Summary](results/rescue-analysis/summary.csv) · [Threshold pilot](results/n6-rescue-pilot/summary.csv) · [N2 diagnostics](results/n2-rescue-confirmation/episodes.csv) · [N4 diagnostics](results/n4-rescue-confirmation/episodes.csv) · [N6 diagnostics](results/n6-rescue-confirmation/episodes.csv) · [Further N6 robustness check](results/n6-rescue-robustness/summary.csv)
+
+### Episodic visit-memory DQN pilot
+
+We also trained a separate DQN from scratch with a learned input that included the episodic visit history. Its input concatenates the original categorical observation and 49 egocentric visit counts clipped to three and scaled to [0,1]. The map uses only action history and observed heading/front-cell traversability. The original hidden dimensions, DQN update, reward shaping, exploration schedule and 5,000-episode budget remain the same. This initial N6 experiment uses three training seeds (0–2), with no action mask during training. The new representation and checkpoint format were verified against actual environment movement and view coordinates in regression tests.
+
+```bash
+python experiment.py --env MiniGrid-MultiRoom-N6-v0 --conditions dqn-memory --episodes 5000 --seeds 0 1 2 --dqn-alpha 0.001 --epsilon-decay 0.9993 --eval-every 500 --select-best --test-seed-base 4200000000 --workers 3 --output results/new-n6-memory-pilot
+```
+
+All three selected policies and all three final policies scored 0% on the 100 fresh test layouts per model. Applying inference-only action masking to the final models raised mean success to 4.0 ± 4.3%, and adding stagnation rescue raised it to 21.7 ± 8.7%. The matching earlier three-seed reactive DQN achieved 88.7% with the same rescue setting on those layouts. This pilot did not demonstrate a learning benefit from the additional visit-count inputs under the tested settings. The representation, training strategy and network capacity would require further investigation before drawing conclusions about memory-based DQN generally.
+
+![Memory DQN validation curves](results/n6-memory-pilot/learning_curves.png)
+
+[Memory test results](results/n6-memory-pilot/test_runs.csv) · [Final-policy intervention diagnostics](results/n6-memory-final-diagnostics/summary.csv)
+
+### Training with action masking from scratch
+
+The inference-only mask improved the pretrained DQN, so we investigated whether including the same constraint throughout learning also improves performance. The new DQN samples exploratory actions from the allowable set, selects greedy actions from that set, and maximizes target-network Q-values only over allowable next-state actions. The original DQN architecture, reward shaping, exploration schedule and 5,000-episode training budget were retained for this three-seed N6 pilot.
+
+```bash
+python experiment.py --env MiniGrid-MultiRoom-N6-v0 --conditions dqn-masked --episodes 5000 --seeds 0 1 2 --dqn-alpha 0.001 --epsilon-decay 0.9993 --eval-every 500 --select-best --test-seed-base 4400000000 --workers 3 --output results/new-n6-masked-training
+```
+
+| Policy | Success on matched N6 layouts (%) |
+|---|---:|
+| Earlier DQN, original actions | 40.0 ± 12.6 |
+| Earlier DQN, inference action masking | 69.0 ± 11.4 |
+| Earlier DQN, masking + stagnation rescue | 87.0 ± 4.5 |
+| DQN trained with action masking, selected checkpoint | 34.7 ± 2.1 |
+| DQN trained with action masking, selected checkpoint + rescue | 58.7 ± 7.7 |
+
+The scratch masked DQN's final checkpoints achieved 14.0 ± 1.4% without rescue. This pilot illustrates the difference between useful inference-time constraints and their impact on the learning dynamics. Training with the mask did not match the improvement obtained by applying it to an already-trained DQN.
+
+![Masked DQN training curves](results/n6-masked-training/learning_curves.png)
+
+[Training test results](results/n6-masked-training/test_runs.csv) · [Matched inference diagnostics](results/n6-masked-training-comparison/summary.csv)
+
+### Fine-tuning with retained training state
+
+Finally, we compared two masked DQN fine-tuning methods starting from identical selected N6 models for training seeds 0–2. Both received 1,500 additional episodes, learning rate 0.0003, initial epsilon 0.15, decay 0.9993, the same original shaping, action-masked training and a new layout seed range beginning at 5,000,000,000. One condition initializes a fresh replay buffer, optimizer and target from the pretrained weights. The other restores the matching replay buffer, target-network weights, optimizer moments and learning RNG state from the selected checkpoint, while applying the specified new learning rate. Both are evaluated on the same 100 target layouts per seed beginning at 4,600,000,000 and selected using a separate validation set, including the pretrained episode-0 checkpoint.
+
+```bash
+# Full-state continuation requires the original local training-state files.
+python experiment.py --env MiniGrid-MultiRoom-N6-v0 --conditions dqn-transfer-masked dqn-transfer-state-masked --transfer-source results/n6-dqn/dqn-shaped --episodes 1500 --seeds 0 1 2 --dqn-alpha 0.0003 --epsilon-start 0.15 --epsilon-decay 0.9993 --training-seed-base 5000000000 --eval-every 250 --select-best --test-seed-base 4600000000 --workers 3 --output results/new-n6-masked-finetune
+```
+
+| Policy | Selected masked success (%) | Final masked success (%) | Final masked + rescue success (%) |
+|---|---:|---:|---:|
+| Pretrained reference | 70.7 ± 12.0 | 70.7 ± 12.0 | 85.7 ± 6.8 |
+| Weights only fine-tuning | 70.7 ± 12.0 | 49.3 ± 7.0 | 70.0 ± 8.0 |
+| Full-state fine-tuning | 70.7 ± 12.0 | 58.7 ± 2.5 | 75.7 ± 4.0 |
+
+Both conditions selected the pretrained checkpoint for every seed. Retaining the learning state reduced the mean final-checkpoint regression compared with reinitializing it, but neither fine-tuning condition improved on the pretrained reference. The result is specific to this three-seed, 1,500-episode experiment. The local training-state files are retained on the workstation; published policy checkpoints and diagnostic manifests suffice to repeat the reported inference evaluation.
+
+![Full-state and weights-only fine-tuning curves](results/n6-masked-finetune/learning_curves.png)
+
+[Fine-tuning raw results](results/n6-masked-finetune/test_runs.csv) · [Final model comparison with rescue](results/n6-masked-finetune-comparison/summary.csv)
+
 ## Conclusion
 
-Reward shaping helps exploration in the sparse-reward MultiRoom environment, and shared features enable learning across local observations. The direct DQN achieves the highest measured average success on N6, although variability across seeds remains high and none of the studied policies reliably solve every six-room layout. Curriculum learning preserves or improves N2 performance after N4 training, but adapting to N6 can cause forgetting of the earliest task; lower learning rate or initial epsilon alone did not resolve the transfer problem in N4. The main limitation is the reactive local representation: repeated observations can require different actions in different rooms or after different histories. The additional N6 shortest-path progress reward ablation showed that a goal-directed reward modification can harm fine-tuning under the tested settings. Memory-augmented representations and alternative fine-tuning settings are meaningful follow-up experiments.
+Reward shaping helps exploration in the sparse-reward MultiRoom environment, and shared features enable learning across local observations. The direct DQN achieves the highest measured average success on N6, although variability across seeds remains high and none of the studied policies reliably solve every six-room layout. Curriculum learning preserves or improves N2 performance after N4 training, but adapting to N6 can cause forgetting of the earliest task; lower learning rate or initial epsilon alone did not resolve the transfer problem in N4. The main limitation is the reactive local representation: repeated observations can require different actions in different rooms or after different histories. The additional N6 shortest-path progress reward ablation showed that a goal-directed reward modification can harm fine-tuning under the tested settings. The additional learning pilots did not outperform the pretrained DQN under the tested settings. Observation-based action masking and stagnation-triggered exploration increased the existing policies’ measured performance, reaching 86.4% N6 success on the five-seed confirmation and 88.6% in a further robustness check. The original learned-policy comparisons and the inference interventions use separate reported protocols.
 
 [Local project presentation page](index.html) includes figures and videos. The latest submission announcement designates this README as the report; GitHub Pages publishing, if required, is a separate repository setting.
