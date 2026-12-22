@@ -1,0 +1,28 @@
+{
+  "env": "MiniGrid-MultiRoom-N6-v0",
+  "episodes": 2000,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "eval_every": 250,
+  "eval_episodes": 100,
+  "workers": 5,
+  "alpha": 0.1,
+  "dqn_alpha": 0.0003,
+  "epsilon_decay": 0.9993,
+  "epsilon_start": 0.5,
+  "test_seed_base": 4100000000,
+  "select_best": true,
+  "conditions": [
+    "dqn-transfer",
+    "dqn-transfer-progress"
+  ],
+  "transfer_source": "results/n6-dqn/dqn-shaped",
+  "progress_bonus": 0.05,
+  "resume": false,
+  "output": "results/n6-progress-finetune"
+}

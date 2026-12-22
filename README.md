@@ -274,6 +274,29 @@ Curriculum learning achieved a slightly higher mean success rate than direct lin
 
 [Raw N6 results](results/n6-curriculum/test_runs.csv) · [Curriculum video manifest](results/n6-curriculum/linear-transfer/seed-0/video_manifest.csv)
 
+### N6 shortest-path progress reward ablation
+
+We tested whether additional goal-directed shaping improves the five pretrained N6 DQN agents. Both fine-tuning conditions start from the same corresponding validation-selected 5,000-episode DQN weights, with freshly initialized replay buffers and optimizers, and receive 2,000 additional N6 training episodes (7,000 total). Both use Adam with learning rate 0.0003, initial epsilon 0.5, decay 0.9993 and the original step, novelty and door shaping. The treatment additionally receives $0.05(d(s_t)-d(s_{t+1}))$, where $d$ is the shortest grid path to the goal computed by breadth-first search with doors treated as traversable. The distance uses privileged layout information only during training. Evaluation uses the original environment reward, local observations and 100 fresh test layouts per seed starting at 4,100,000,000. Validation checkpoint selection includes the pretrained starting model (episode 0) and every 250 additional episodes.
+
+```bash
+python experiment.py --env MiniGrid-MultiRoom-N6-v0 --conditions dqn-transfer dqn-transfer-progress --transfer-source results/n6-dqn/dqn-shaped --episodes 2000 --dqn-alpha 0.0003 --epsilon-start 0.5 --epsilon-decay 0.9993 --progress-bonus 0.05 --eval-every 250 --select-best --test-seed-base 4100000000 --workers 5 --output results/new-n6-progress
+python plot_results.py --results results/new-n6-progress
+```
+
+| Condition | Selected test success (%) | Final test success (%) | Selected mean return |
+|---|---:|---:|---:|
+| Pretrained DQN | 41.0 ± 13.1 | 41.0 ± 13.1 | 0.249 ± 0.078 |
+| Standard DQN fine-tuning | 44.0 ± 10.8 | 28.8 ± 4.7 | 0.266 ± 0.065 |
+| DQN fine-tuning + progress bonus | 41.0 ± 13.1 | 0.0 ± 0.0 | 0.249 ± 0.078 |
+
+The standard fine-tuning condition selected later checkpoints for two of five seeds (episodes 1,250 and 1,500), giving a modest 3-point mean improvement over the pretrained policies. All five progress-bonus runs selected episode 0, so their selected test scores are identical to the pretrained scores. Every final progress-bonus policy timed out on all 100 test layouts. Under these settings, the additional reward damaged performance, and retaining the pretrained checkpoint prevented that regression in the selected results. The experiment does not establish the cause of the collapse or generalize to other bonus strengths, learning rates or replay initialization strategies. The progress bonus is a heuristic reward modification without a claim of policy invariance.
+
+![N6 fine-tuning validation curves](results/n6-progress-finetune/learning_curves.png)
+
+![N6 fine-tuning selected test performance](results/n6-progress-finetune/test_success.png)
+
+[Raw test results](results/n6-progress-finetune/test_runs.csv) · [Experiment configuration](results/n6-progress-finetune/experiment.json) · [Control video manifest](results/n6-progress-finetune/dqn-transfer/seed-0/video_manifest.csv) · [Progress-bonus video manifest](results/n6-progress-finetune/dqn-transfer-progress/seed-0/video_manifest.csv)
+
 ### Backward transfer after N6 training
 
 All five selected N6 agents from each family were evaluated without updates on the same 100 new N2 and N4 layout seeds (4,000,000,000 onwards). The matching N4 curriculum checkpoints were reevaluated on this identical test set to measure retention before and after adaptation.
@@ -299,7 +322,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Training and inference use CPU on the project workstation. The recorded environment uses Python 3.12, MiniGrid 3.3.0, Gymnasium 1.4.0, Matplotlib 3.8.4 and PyTorch 2.12.1 (local CUDA-enabled build, DQN execution on CPU). Each experiment retains its original configuration, source snapshot, seed list, learning curves, selected/final inference weights and video manifests. Interrupted runs preserve their artifacts. DQN replay and optimizer training-state snapshots remain local (excluded from the Git repository), while inference models and commands allow the reported evaluation and training to be reproduced.
+Training and inference use CPU on the project workstation. The recorded environment uses Python 3.12, MiniGrid 3.3.0, Gymnasium 1.4.0, Matplotlib 3.8.4 and PyTorch 2.12.1 (local CUDA-enabled build, DQN execution on CPU). Each experiment retains its original configuration, source snapshot, seed list, learning curves, selected/final inference weights and video manifests. Interrupted runs preserve their artifacts. DQN replay and optimizer training-state snapshots remain local (excluded from the Git repository), while published inference models allow the reported evaluations to be repeated and the training commands allow fresh runs under the recorded settings. Exact interrupted DQN training continuation requires the local training-state files.
 
 ## References
 
@@ -311,7 +334,7 @@ Training and inference use CPU on the project workstation. The recorded environm
 
 ## Team contributions and AI use declaration
 
-Team member names, student numbers and individual contributions are pending confirmation by the group. AI assistance used: ChatGPT/Codex for discussing and implementing the learning methods, experiment tooling, verification, analysis and drafting the README. The group must review the actual code, results and report, verify the accuracy, and complete its own signed or otherwise required declaration according to the course rules before submission.
+Team member names, student numbers and individual contributions are pending confirmation by the group. AI assistance used: ChatGPT/Codex for discussing and implementing the learning methods, experiment tooling, verification, analysis and drafting the README, with GitHub Copilot assisting in source and report reviews. The group must review the actual code, results and report, verify the accuracy, and complete its own signed or otherwise required declaration according to the course rules before submission.
 
 ## Consolidated results and sample efficiency
 
@@ -341,6 +364,6 @@ DQN reached the validation threshold earlier on N2 and N4 under these settings. 
 
 ## Conclusion
 
-Reward shaping helps exploration in the sparse-reward MultiRoom environment, and shared features enable learning across local observations. The direct DQN achieves the highest measured average success on N6, although variability across seeds remains high and none of the studied policies reliably solve every six-room layout. Curriculum learning preserves or improves N2 performance after N4 training, but adapting to N6 can cause forgetting of the earliest task; lower learning rate or initial epsilon alone did not resolve the transfer problem in N4. The main limitation is the reactive local representation: repeated observations can require different actions in different rooms or after different histories. Memory-augmented representations and alternative reward shaping are meaningful follow-up experiments.
+Reward shaping helps exploration in the sparse-reward MultiRoom environment, and shared features enable learning across local observations. The direct DQN achieves the highest measured average success on N6, although variability across seeds remains high and none of the studied policies reliably solve every six-room layout. Curriculum learning preserves or improves N2 performance after N4 training, but adapting to N6 can cause forgetting of the earliest task; lower learning rate or initial epsilon alone did not resolve the transfer problem in N4. The main limitation is the reactive local representation: repeated observations can require different actions in different rooms or after different histories. The additional N6 shortest-path progress reward ablation showed that a goal-directed reward modification can harm fine-tuning under the tested settings. Memory-augmented representations and alternative fine-tuning settings are meaningful follow-up experiments.
 
 [Local project presentation page](index.html) includes figures and videos. The latest submission announcement designates this README as the report; GitHub Pages publishing, if required, is a separate repository setting.

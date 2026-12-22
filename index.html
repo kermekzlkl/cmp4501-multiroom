@@ -74,9 +74,20 @@
   </section>
   <section>
     <h2>Transfer and retention</h2>
-    <p>Curriculum learning reuses the previous stage's linear weights. N4 curriculum models achieved 100% on fresh N2 test layouts, while adaptation to N6 reduced N2 performance to 65.6% on a matched held-out set. The experiments demonstrate both positive backward transfer and forgetting.</p>
+    <p>Curriculum learning reuses the previous stage's linear weights. N4 curriculum models achieved 100% on fresh N2 test layouts, while adaptation to N6 reduced N2 performance to 65.6% on a matched held-out set. These held-out layouts provide evidence of positive backward transfer after N4 training and reduced N2 retention after N6 adaptation.</p>
     <div class="figures"><figure><img src="results/n4-to-n2/retention.png" alt="Backward transfer performance of four-room models on two rooms"><figcaption>Backward transfer after N4 training.</figcaption></figure><figure><img src="results/n6-curriculum/test_success.png" alt="Six-room direct and curriculum success comparison"><figcaption>Direct versus curriculum Q-learning on N6.</figcaption></figure></div>
-  <figure style="margin-top: 16px"><img src="results/final-analysis/cross-room-matrix.png" alt="Success rates for models tested on two, four and six rooms"><figcaption>Cross-environment comparison using common held-out test seeds.</figcaption></figure>
+  <figure style="margin-top: 16px"><img src="results/final-analysis/cross-room-matrix.png" alt="Success rates for models tested on two, four and six rooms"><figcaption>Cross-environment comparison on a separate set of 100 shared test layouts per model. N6 DQN scores 39.0 ± 9.6% here, compared with 45.2 ± 15.3% on the N6 experiment’s original test set.</figcaption></figure>
+  </section>
+  <section>
+    <h2>N6 reward ablation</h2>
+    <p>Five pretrained N6 DQN agents received 2,000 additional episodes with the original shaping or an extra shortest-path progress reward. Both groups were tested on identical fresh layouts. Scores are mean ± standard deviation across training seeds.</p>
+    <div class="table-wrap"><table><thead><tr><th>Condition</th><th>Selected success</th><th>Final success</th></tr></thead><tbody>
+      <tr><td>Pretrained DQN</td><td>41.0 ± 13.1%</td><td>41.0 ± 13.1%</td></tr>
+      <tr><td>Standard fine-tuning</td><td>44.0 ± 10.8%</td><td>28.8 ± 4.7%</td></tr>
+      <tr><td>Progress-bonus fine-tuning</td><td>41.0 ± 13.1%</td><td>0.0 ± 0.0%</td></tr>
+    </tbody></table></div>
+    <p>Progress-bonus fine-tuning selected the pretrained model for every seed because no later validation score improved. All five final policies timed out on every test layout.</p>
+    <div class="figures"><figure><img src="results/n6-progress-finetune/learning_curves.png" alt="Validation learning curves for standard and progress-bonus N6 fine-tuning"><figcaption>Validation performance across additional training episodes.</figcaption></figure><figure><img src="results/n6-progress-finetune/test_success.png" alt="Selected checkpoint test success for pretrained and fine-tuned N6 agents"><figcaption>Selected checkpoint performance on the fresh test set.</figcaption></figure></div>
   </section>
   <section id="videos">
     <h2>Agent videos</h2>

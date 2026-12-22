@@ -1,0 +1,20 @@
+{
+  "agent": "dqn",
+  "env": "MiniGrid-MultiRoom-N6-v0",
+  "episodes": 2000,
+  "seed": 1,
+  "alpha": 0.0003,
+  "gamma": 0.99,
+  "epsilon_min": 0.05,
+  "epsilon_start": 0.5,
+  "epsilon_decay": 0.9993,
+  "eval_every": 250,
+  "eval_episodes": 100,
+  "shaping": true,
+  "record_videos": false,
+  "video_seed": 1000000000,
+  "test_seed_base": 4100000000,
+  "init_model": "results/n6-dqn/dqn-shaped/seed-1/best-model.npz",
+  "progress_bonus": 0.0,
+  "output": "results/n6-progress-finetune/dqn-transfer/seed-1"
+}
