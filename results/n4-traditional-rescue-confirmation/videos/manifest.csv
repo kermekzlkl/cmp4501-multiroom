@@ -1,0 +1,4 @@
+agent,training_seed,layout_seed,policy_seed,return,steps,file
+tabular,0,4500000000,12345,0.7075,26,tabular.mp4
+linear,0,4500000000,12345,0.74125,23,linear.mp4
+dqn,0,4500000000,12345,0.74125,23,dqn.mp4

@@ -1,0 +1,4 @@
+condition,training_seed,layout_seed,policy_seed,return,steps,file
+original,0,4500000005,12345,0.0,120,original.mp4
+masked,0,4500000005,12345,0.0,120,masked.mp4
+rescue,0,4500000005,12345,0.55,60,rescue.mp4

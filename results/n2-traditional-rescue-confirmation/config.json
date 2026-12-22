@@ -1,0 +1,9 @@
+{
+  "manifest": "/tmp/cmp4501-n2-traditional-rescue.json",
+  "env": "MiniGrid-MultiRoom-N2-S4-v0",
+  "episodes": 100,
+  "test_seed_base": 4500000000,
+  "policy_seed": 12345,
+  "output": "results/n2-traditional-rescue-confirmation",
+  "mask_impossible": false
+}

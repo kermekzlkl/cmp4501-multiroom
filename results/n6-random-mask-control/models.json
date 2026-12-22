@@ -1,0 +1,10 @@
+[
+  {
+    "condition": "random-masked",
+    "seed": 0,
+    "model": "results/n6-curriculum/tabular-shaped/seed-0/checkpoint-0.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  }
+]

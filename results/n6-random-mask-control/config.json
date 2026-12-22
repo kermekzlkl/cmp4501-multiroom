@@ -1,0 +1,9 @@
+{
+  "manifest": "/tmp/cmp4501-random-mask-control.json",
+  "env": "MiniGrid-MultiRoom-N6-v0",
+  "episodes": 100,
+  "test_seed_base": 4500000000,
+  "policy_seed": 12345,
+  "output": "results/n6-random-mask-control",
+  "mask_impossible": false
+}

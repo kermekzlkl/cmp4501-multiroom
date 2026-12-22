@@ -1,0 +1,2 @@
+condition,seed,success,return,steps,unique_cells,moves,revisit_moves,revisit_fraction,rooms_visited,farthest_room,longest_no_new_cell
+random-masked,0,0.0,0.0,120.0,14.3,28.6,15.3,0.5385759000734516,1.21,1.21,37.98

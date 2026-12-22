@@ -1,0 +1,242 @@
+[
+  {
+    "condition": "tabular-original",
+    "seed": 0,
+    "model": "results/n4-curriculum/tabular-shaped/seed-0/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-original",
+    "seed": 1,
+    "model": "results/n4-curriculum/tabular-shaped/seed-1/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-original",
+    "seed": 2,
+    "model": "results/n4-curriculum/tabular-shaped/seed-2/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-original",
+    "seed": 3,
+    "model": "results/n4-curriculum/tabular-shaped/seed-3/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-original",
+    "seed": 4,
+    "model": "results/n4-curriculum/tabular-shaped/seed-4/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-original",
+    "seed": 0,
+    "model": "results/n4-curriculum/linear-shaped/seed-0/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-original",
+    "seed": 1,
+    "model": "results/n4-curriculum/linear-shaped/seed-1/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-original",
+    "seed": 2,
+    "model": "results/n4-curriculum/linear-shaped/seed-2/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-original",
+    "seed": 3,
+    "model": "results/n4-curriculum/linear-shaped/seed-3/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-original",
+    "seed": 4,
+    "model": "results/n4-curriculum/linear-shaped/seed-4/best-model.npz",
+    "masked": false,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-masked",
+    "seed": 0,
+    "model": "results/n4-curriculum/tabular-shaped/seed-0/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-masked",
+    "seed": 1,
+    "model": "results/n4-curriculum/tabular-shaped/seed-1/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-masked",
+    "seed": 2,
+    "model": "results/n4-curriculum/tabular-shaped/seed-2/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-masked",
+    "seed": 3,
+    "model": "results/n4-curriculum/tabular-shaped/seed-3/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-masked",
+    "seed": 4,
+    "model": "results/n4-curriculum/tabular-shaped/seed-4/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-masked",
+    "seed": 0,
+    "model": "results/n4-curriculum/linear-shaped/seed-0/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-masked",
+    "seed": 1,
+    "model": "results/n4-curriculum/linear-shaped/seed-1/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-masked",
+    "seed": 2,
+    "model": "results/n4-curriculum/linear-shaped/seed-2/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-masked",
+    "seed": 3,
+    "model": "results/n4-curriculum/linear-shaped/seed-3/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-masked",
+    "seed": 4,
+    "model": "results/n4-curriculum/linear-shaped/seed-4/best-model.npz",
+    "masked": true,
+    "rescue_after": 0,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-rescue",
+    "seed": 0,
+    "model": "results/n4-curriculum/tabular-shaped/seed-0/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-rescue",
+    "seed": 1,
+    "model": "results/n4-curriculum/tabular-shaped/seed-1/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-rescue",
+    "seed": 2,
+    "model": "results/n4-curriculum/tabular-shaped/seed-2/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-rescue",
+    "seed": 3,
+    "model": "results/n4-curriculum/tabular-shaped/seed-3/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "tabular-rescue",
+    "seed": 4,
+    "model": "results/n4-curriculum/tabular-shaped/seed-4/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-rescue",
+    "seed": 0,
+    "model": "results/n4-curriculum/linear-shaped/seed-0/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-rescue",
+    "seed": 1,
+    "model": "results/n4-curriculum/linear-shaped/seed-1/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-rescue",
+    "seed": 2,
+    "model": "results/n4-curriculum/linear-shaped/seed-2/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-rescue",
+    "seed": 3,
+    "model": "results/n4-curriculum/linear-shaped/seed-3/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  },
+  {
+    "condition": "linear-rescue",
+    "seed": 4,
+    "model": "results/n4-curriculum/linear-shaped/seed-4/best-model.npz",
+    "masked": true,
+    "rescue_after": 6,
+    "rescue_epsilon": 0.5
+  }
+]
