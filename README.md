@@ -193,57 +193,71 @@ The website groups the training stages by room count and includes matched interv
 | [![Early linear policy rollout](results/readme-previews/n2-linear-early.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-0.mp4) | [![Middle linear policy rollout](results/readme-previews/n2-linear-middle.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-1000.mp4) | [![Final linear policy rollout](results/readme-previews/n2-linear.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-2000.mp4) |
 | Timeout | Timeout | Goal in 7 steps |
 
+### Original and improved policies on matched layouts
 
+All rollouts use the same saved checkpoint for each algorithm, training seed 0, layout seed 4,500,000,000 within each environment and policy RNG seed 12345. The improved policy uses action masking and stagnation-triggered exploration (six steps, epsilon 0.5). The chosen examples illustrate individual trajectories; the five-seed results above quantify average performance.
 
+| Environment | Algorithm | Original policy (MP4) | Masking + rescue |
+|---|---|---|---|
+| N2 | Tabular Q-learning | [Goal in 7 steps](results/matched-rollout-comparison/n2-tabular-original.mp4) | Goal in 7 steps |
+| N2 | Linear approximate Q-learning | [Goal in 11 steps](results/matched-rollout-comparison/n2-linear-original.mp4) | Goal in 11 steps |
+| N2 | DQN | [Timeout at 40 steps](results/matched-rollout-comparison/n2-dqn-original.mp4) | Goal in 19 steps |
+| N4 | Tabular Q-learning | [Timeout at 80 steps](results/matched-rollout-comparison/n4-tabular-original.mp4) | Goal in 26 steps |
+| N4 | Linear approximate Q-learning | [Goal in 23 steps](results/matched-rollout-comparison/n4-linear-original.mp4) | Goal in 23 steps |
+| N4 | DQN | [Goal in 23 steps](results/matched-rollout-comparison/n4-dqn-original.mp4) | Goal in 23 steps |
+| N6 | Tabular Q-learning | [Timeout at 120 steps](results/matched-rollout-comparison/n6-tabular-original.mp4) | Timeout at 120 steps |
+| N6 | Linear approximate Q-learning | [Goal in 50 steps](results/matched-rollout-comparison/n6-linear-original.mp4) | Goal in 50 steps |
+| N6 | DQN | [Goal in 44 steps](results/matched-rollout-comparison/n6-dqn-original.mp4) | Goal in 44 steps |
 
+The interventions rescue the N2 DQN and N4 tabular trajectories on these layouts. On N6, the tabular policy reaches the step limit even with both interventions, while the linear and DQN policies reach the goal.
 
-https://github.com/user-attachments/assets/24913f98-2b0c-435a-b8d6-1f3d1dde8f12
+[Full matched-rollout manifest](results/matched-rollout-comparison/manifest.csv) · [Watch both original and improved policies in the video gallery](https://kermekzlkl.github.io/cmp4501-multiroom/#matched-rollouts).
 
+### Improved policy recordings
 
+#### N2 — 2 rooms
 
-https://github.com/user-attachments/assets/18cdca9e-05c0-478b-98ad-037a1eca499d
-
-
-
-https://github.com/user-attachments/assets/06571f95-7611-41cf-bd1d-54a8d5eafee3
-
-
-
-https://github.com/user-attachments/assets/7e1934d7-e599-4932-9622-c313acba451f
-
-
-
-https://github.com/user-attachments/assets/122e8666-0419-4174-b31b-ff7fcd865949
-
-
-
-https://github.com/user-attachments/assets/ca5aae7d-f5cd-40e5-8d70-919f6940aa38
-
-
+**Tabular Q-learning — Goal in 7 steps** · [Original policy: Goal in 7 steps](results/matched-rollout-comparison/n2-tabular-original.mp4)
 
 https://github.com/user-attachments/assets/e4c7dc91-f455-4ced-923a-fc506ea95f3b
 
-
+**Linear approximate Q-learning — Goal in 11 steps** · [Original policy: Goal in 11 steps](results/matched-rollout-comparison/n2-linear-original.mp4)
 
 https://github.com/user-attachments/assets/eb3eddc3-283d-412b-bf32-28451bfc4345
 
-
+**DQN — Goal in 19 steps** · [Original policy: Timeout at 40 steps](results/matched-rollout-comparison/n2-dqn-original.mp4)
 
 https://github.com/user-attachments/assets/12f767a3-8c62-493d-bf9a-d2fca5250ac8
 
+#### N4 — 4 rooms
 
+**Tabular Q-learning — Goal in 26 steps** · [Original policy: Timeout at 80 steps](results/matched-rollout-comparison/n4-tabular-original.mp4)
 
+https://github.com/user-attachments/assets/7e1934d7-e599-4932-9622-c313acba451f
 
+**Linear approximate Q-learning — Goal in 23 steps** · [Original policy: Goal in 23 steps](results/matched-rollout-comparison/n4-linear-original.mp4)
 
+https://github.com/user-attachments/assets/122e8666-0419-4174-b31b-ff7fcd865949
 
-### Representative successful rollouts
+**DQN — Goal in 23 steps** · [Original policy: Goal in 23 steps](results/matched-rollout-comparison/n4-dqn-original.mp4)
 
-| N4 · DQN with masking and rescue | N6 · DQN with masking and rescue |
-|---|---|
-| [![N4 DQN rollout](results/readme-previews/n4-dqn.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n4-traditional-rescue-confirmation/videos/dqn.mp4) | [![N6 DQN rescue rollout](results/readme-previews/n6-dqn-rescue.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n6-rescue-confirmation/videos/rescue.mp4) |
-| Goal in 23 steps | Goal in 60 steps |
+https://github.com/user-attachments/assets/ca5aae7d-f5cd-40e5-8d70-919f6940aa38
 
-Click an animated preview to open the original MP4, or visit the [video gallery with playback controls](https://kermekzlkl.github.io/cmp4501-multiroom/#videos).
+#### N6 — 6 rooms
+
+**Tabular Q-learning — Timeout at 120 steps** · [Original policy: Timeout at 120 steps](results/matched-rollout-comparison/n6-tabular-original.mp4)
+
+https://github.com/user-attachments/assets/24913f98-2b0c-435a-b8d6-1f3d1dde8f12
+
+**Linear approximate Q-learning — Goal in 50 steps** · [Original policy: Goal in 50 steps](results/matched-rollout-comparison/n6-linear-original.mp4)
+
+https://github.com/user-attachments/assets/18cdca9e-05c0-478b-98ad-037a1eca499d
+
+**DQN — Goal in 44 steps** · [Original policy: Goal in 44 steps](results/matched-rollout-comparison/n6-dqn-original.mp4)
+
+https://github.com/user-attachments/assets/06571f95-7611-41cf-bd1d-54a8d5eafee3
+
+### Additional training and inference recordings
 
 | Example | Outcome | Video |
 |---|---|---|

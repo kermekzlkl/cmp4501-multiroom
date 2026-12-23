@@ -148,13 +148,44 @@
         <figure><video controls preload="metadata" playsinline src="results/n4-dqn/dqn-shaped/seed-0/videos/episode-5000.mp4"></video><figcaption>Episode 5,000 · goal in 22 steps on the illustrated validation layout.</figcaption></figure>
       </div>
     </div>
-    <div class="video-group">
-      <h3>N4 · All three algorithms on the same layout</h3>
-      <p class="note">Matched example using action masking and stagnation-triggered exploration for each policy.</p>
+    <div class="video-group" id="matched-rollouts">
+      <h3>Original and improved policies on the same layouts</h3>
+      <p class="note">Training seed 0, layout seed 4,500,000,000 within each environment, policy seed 12345. The improved policy uses action masking and six-step stagnation-triggered exploration. These selected trajectories illustrate individual outcomes.</p>
+      <h3>N2 · Original policies</h3>
       <div class="grid">
-        <figure><video controls preload="metadata" playsinline src="results/n4-traditional-rescue-confirmation/videos/tabular.mp4"></video><figcaption>Tabular Q-learning · goal in 26 steps</figcaption></figure>
-        <figure><video controls preload="metadata" playsinline src="results/n4-traditional-rescue-confirmation/videos/linear.mp4"></video><figcaption>Linear Q-learning · goal in 23 steps</figcaption></figure>
-        <figure><video controls preload="metadata" playsinline src="results/n4-traditional-rescue-confirmation/videos/dqn.mp4"></video><figcaption>DQN · goal in 23 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n2-tabular-original.mp4"></video><figcaption>Tabular Q-learning · goal in 7 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n2-linear-original.mp4"></video><figcaption>Linear approximate Q-learning · goal in 11 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n2-dqn-original.mp4"></video><figcaption>DQN · timeout at 40 steps</figcaption></figure>
+      </div>
+      <h3>N2 · Masking + rescue</h3>
+      <div class="grid">
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n2-tabular-masked-rescue.mp4"></video><figcaption>Tabular Q-learning · goal in 7 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n2-linear-masked-rescue.mp4"></video><figcaption>Linear approximate Q-learning · goal in 11 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n2-dqn-masked-rescue.mp4"></video><figcaption>DQN · goal in 19 steps</figcaption></figure>
+      </div>
+      <h3>N4 · Original policies</h3>
+      <div class="grid">
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n4-tabular-original.mp4"></video><figcaption>Tabular Q-learning · timeout at 80 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n4-linear-original.mp4"></video><figcaption>Linear approximate Q-learning · goal in 23 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n4-dqn-original.mp4"></video><figcaption>DQN · goal in 23 steps</figcaption></figure>
+      </div>
+      <h3>N4 · Masking + rescue</h3>
+      <div class="grid">
+        <figure><video controls preload="none" playsinline src="results/n4-traditional-rescue-confirmation/videos/tabular.mp4"></video><figcaption>Tabular Q-learning · goal in 26 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/n4-traditional-rescue-confirmation/videos/linear.mp4"></video><figcaption>Linear approximate Q-learning · goal in 23 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/n4-traditional-rescue-confirmation/videos/dqn.mp4"></video><figcaption>DQN · goal in 23 steps</figcaption></figure>
+      </div>
+      <h3>N6 · Original policies</h3>
+      <div class="grid">
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n6-tabular-original.mp4"></video><figcaption>Tabular Q-learning · timeout at 120 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n6-linear-original.mp4"></video><figcaption>Linear approximate Q-learning · goal in 50 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n6-dqn-original.mp4"></video><figcaption>DQN · goal in 44 steps</figcaption></figure>
+      </div>
+      <h3>N6 · Masking + rescue</h3>
+      <div class="grid">
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n6-tabular-masked-rescue.mp4"></video><figcaption>Tabular Q-learning · timeout at 120 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n6-linear-masked-rescue.mp4"></video><figcaption>Linear approximate Q-learning · goal in 50 steps</figcaption></figure>
+        <figure><video controls preload="none" playsinline src="results/matched-rollout-comparison/n6-dqn-masked-rescue.mp4"></video><figcaption>DQN · goal in 44 steps</figcaption></figure>
       </div>
     </div>
     <div class="video-group">
