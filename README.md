@@ -46,7 +46,7 @@ $$Q(o_t,a_t)\leftarrow Q(o_t,a_t)+\alpha\delta_t$$
 
 $$\delta_t=r_{t+1}+\gamma(1-d_t)\max_{a'}Q(o_{t+1},a')-Q(o_t,a_t),$$
 
-where $\alpha$ is the learning rate, $d_t=1$ when the episode ends (termination or truncation), and the target uses the greedy next-action value. This is the off-policy TD control method covered in Lecture 08.
+where $\alpha$ is the learning rate, $d_t=1$ when the episode ends (termination or truncation), and the target uses the greedy next-action value. This is the off-policy TD control method covered in Lecture 08. We chose it as the simplest baseline among the learned methods: it assumes no similarity between observations, so it shows how far pure memorization of local views can go.
 
 ### Linear approximate Q-learning
 
@@ -66,7 +66,7 @@ The third agent replaces the linear value function with a multilayer perceptron 
 
 $$y=r'+\gamma(1-d)\max_{a'}Q_{\bar\theta}(o',a').$$
 
-We minimize the mean Huber loss between $Q_\theta(o,a)$ and $y$ using Adam (learning rate $0.001$) and gradient-norm clipping at 10. Experience replay and the fixed target reduce correlation between updates and fluctuations in the learning target. The same four actions, shaped training rewards, epsilon-greedy exploration and original evaluation reward apply to all agents. DQN has its own optimizer learning rate, since it uses gradient updates to a neural network rather than a tabular or linear TD step.
+We minimize the mean Huber loss between $Q_\theta(o,a)$ and $y$ using Adam (learning rate $0.001$) and gradient-norm clipping at 10. Experience replay and the fixed target reduce correlation between updates and fluctuations in the learning target. We chose DQN to test whether a nonlinear value function can capture combinations of visible cells that a linear model cannot. The same four actions, shaped training rewards, epsilon-greedy exploration and original evaluation reward apply to all agents. DQN has its own optimizer learning rate, since it uses gradient updates to a neural network rather than a tabular or linear TD step.
 
 ### Curriculum learning and zero-shot transfer
 
@@ -108,6 +108,8 @@ We compare the random baseline and three learning algorithms, original and shape
 
 The longer schedule and smaller tabular/linear learning rate were chosen from the N2 stability-tuning experiments. DQN uses its own optimizer learning rate. The additional tuned N2 linear model has 5,000 episodes, alpha 0.05 and decay 0.9993. Every experiment stores its exact configuration and model checkpoints. Three-seed exploratory training pilots are identified in the design-choice analysis.
 
+The DQN architecture and replay settings (two layers of 64 units, buffer of 20,000, batch of 64, 500 warm-up transitions, one update every 4 steps, target synchronization every 1,000 steps, Adam learning rate 0.001) are conventional small-network values that we fixed for the main comparison. We did not run a hyperparameter sweep over them, so the DQN results may not reflect the best achievable configuration. The discount factor 0.99 keeps the delayed goal reward significant over episodes of up to 120 steps.
+
 ### Evaluation protocol
 
 Training layout seeds are below one billion in the main runs. Validation uses 100 fixed layouts beginning at 1,000,000,000. Checkpoint selection maximizes validation success, breaking ties by mean return. For the matched N2 comparison, all three methods share checkpoint choices at episodes 0, 1,000 and 2,000. The ordinary learned policies use greedy action selection with random tie-breaking; the inference interventions use a separately documented protocol. All metrics use the original environment reward.
@@ -136,8 +138,19 @@ Mean success rate (%) on each environment's main held-out test set.
 | Linear approximate Q-learning | **77.6 ± 16.5** | 73.8 ± 8.3 | 26.4 ± 4.8 |
 | Deep Q-Network | 74.6 ± 10.1 | **74.6 ± 11.5** | **45.2 ± 15.3** |
 | Linear curriculum | — | 64.2 ± 7.5 | 28.6 ± 10.8 |
+| Random (four actions) | 5.6 ± 1.4 | 0.0 ± 0.0 | 0.0 ± 0.0 |
 
-The initial N2 four-action random baseline scored 6.2 ± 0.7% on its earlier test set. The N4 and N6 random baselines scored 0%. The linear curriculum receives additional pretraining (10,000 cumulative episodes on N4 and 15,000 on N6), so its comparison measures equal target-environment training budget.
+Mean undiscounted return (original reward) on the same test sets:
+
+| Method | N2 | N4 | N6 |
+|---|---:|---:|---:|
+| Tabular Q-learning | 0.542 ± 0.059 | 0.438 ± 0.039 | 0.011 ± 0.005 |
+| Linear approximate Q-learning | **0.637 ± 0.137** | 0.560 ± 0.067 | 0.143 ± 0.022 |
+| Deep Q-Network | 0.636 ± 0.082 | **0.580 ± 0.090** | **0.276 ± 0.090** |
+| Linear curriculum | — | 0.489 ± 0.053 | 0.160 ± 0.056 |
+| Random (four actions) | 0.022 ± 0.008 | 0.000 ± 0.000 | 0.000 ± 0.000 |
+
+The random baseline uses five policy seeds on the same test layouts (`python random_baseline.py`). The linear curriculum receives additional pretraining (10,000 cumulative episodes on N4 and 15,000 on N6), so its comparison measures equal target-environment training budget.
 
 ![Main learning curves across the room counts](results/final-analysis/all-learning-curves.png)
 
@@ -178,9 +191,9 @@ All three configurations below use action masking and stagnation-triggered explo
 
 | Environment | Agent | Success rate (%) | Mean return | Mean steps |
 |---|---|---:|---:|---:|
-| N2 | Linear Q-learning | 94.8 ± 4.3 | 0.7581 | 10.52 |
-| N4 | DQN | 93.4 ± 4.6 | 0.6979 | 26.26 |
-| N6 | DQN | 86.4 ± 9.0 | 0.4852 | 66.83 |
+| N2 | Linear Q-learning | 94.8 ± 4.3 | 0.758 ± 0.061 | 10.52 ± 2.51 |
+| N4 | DQN | 93.4 ± 4.6 | 0.698 ± 0.040 | 26.26 ± 3.16 |
+| N6 | DQN | 86.4 ± 9.0 | 0.485 ± 0.067 | 66.83 ± 7.77 |
 
 ## Videos
 
@@ -192,6 +205,22 @@ The website groups the training stages by room count and includes matched interv
 |---|---|---|
 | [![Early linear policy rollout](results/readme-previews/n2-linear-early.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-0.mp4) | [![Middle linear policy rollout](results/readme-previews/n2-linear-middle.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-1000.mp4) | [![Final linear policy rollout](results/readme-previews/n2-linear.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-2000.mp4) |
 | Timeout | Timeout | Goal in 7 steps |
+
+### Learning stages of DQN on four rooms
+
+| Early · Episode 0 | Middle · Episode 2,500 | Final · Episode 5,000 |
+|---|---|---|
+| [![N4 DQN early](results/readme-previews/n4-dqn-early.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n4-dqn/dqn-shaped/seed-0/videos/episode-0.mp4) | [![N4 DQN middle](results/readme-previews/n4-dqn-middle.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n4-dqn/dqn-shaped/seed-0/videos/episode-2500.mp4) | [![N4 DQN final](results/readme-previews/n4-dqn-final.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n4-dqn/dqn-shaped/seed-0/videos/episode-5000.mp4) |
+| Timeout | Goal in 20 steps | Goal in 22 steps |
+
+### Learning stages of DQN on six rooms
+
+All three clips time out on this deliberately difficult validation layout; average performance is given in the results tables.
+
+| Early · Episode 0 | Middle · Episode 2,500 | Final · Episode 5,000 |
+|---|---|---|
+| [![N6 DQN early](results/readme-previews/n6-dqn-early.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n6-dqn/dqn-shaped/seed-0/videos/episode-0.mp4) | [![N6 DQN middle](results/readme-previews/n6-dqn-middle.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n6-dqn/dqn-shaped/seed-0/videos/episode-2500.mp4) | [![N6 DQN final](results/readme-previews/n6-dqn-final.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n6-dqn/dqn-shaped/seed-0/videos/episode-5000.mp4) |
+| Timeout | Timeout | Timeout |
 
 ### Original and improved policies on matched layouts
 
@@ -279,6 +308,15 @@ Zero-shot N2→N4 transfer achieved only 4.6% mean success, and N2→N6 transfer
 
 ![Cross-environment transfer matrix](results/final-analysis/cross-room-matrix.png)
 
+### Why the methods differ
+
+The explanation below is our interpretation of the results; we did not run experiments that isolate these causes.
+
+- **Tabular Q-learning does not generalize.** Each distinct 7×7 view has its own row, and an unseen view gives four equal values, so the agent acts randomly. The saved tables grow from about 270 observations on N2 to about 11,000 on N4 and 30,000 on N6. With the training budget unchanged between N4 and N6, many views are probably visited too few times to learn reliable values, which is consistent with 2.4% success on N6.
+- **Linear Q-learning shares experience across views.** Its weights (four actions × 638 features) are reused whenever the same object appears in the same cell, so it needs far fewer visits per situation. This is enough on N2 and N4, where it performs close to DQN given the variation across seeds. It cannot represent interactions between cells, such as the combination of a wall layout and a door position.
+- **DQN can represent those interactions.** The hidden layers combine cells, and replay reuses rare successful transitions. This is a plausible reason for its advantage on N6 (45.2% against 26.4%), where goals are reached rarely. It has more parameters and still varies considerably between seeds.
+- **All three are reactive.** None of them remembers earlier observations, so identical views in different places receive identical values. This limits every method as the number of rooms grows.
+
 ### Failure modes and limitations
 
 One N4 zero-shot rollout repeated left and right turns at the same cell until timeout. The N6 diagnostic found that among 172 unsuccessful episodes, the longest consecutive no-new-cell streak averaged 91.4 steps. Partial observations can require different actions with different visit histories; shared linear features and nonlinear approximation alone cannot fully resolve the ambiguity. The local action mask reduces nonproductive actions, and temporary exploration can escape repeated states.
@@ -341,7 +379,7 @@ The [experiment appendix](EXPERIMENTS.md) provides the remaining reproducible co
 | Item | Declaration |
 |---|---|
 | AI tools used | ChatGPT / Codex, GitHub Copilot and Claude (Anthropic) |
-| Purpose of use | **ChatGPT / Codex and GitHub Copilot** — Method discussion, code implementation, experiment tooling, verification, data analysis, code and report review, report drafting and website development. <br> **Claude** — Project planning, review of code and reported results, and drafting and editing the LaTeX report based on the group's experimental results. |
+| Purpose of use | **ChatGPT / Codex and GitHub Copilot** — Method discussion, code implementation, experiment tooling, verification, data analysis, code and report review, report drafting and website development. <br> **Claude** — Project planning, review of code and reported results, and drafting and editing the report (LaTeX draft and README, including result tables, analysis text and plot updates) based on the group's experimental results. |
 | Review and responsibility | We declare that the AI use described above accurately reflects the assistance used in this project. As a group, we accept responsibility for reviewing and validating the submitted code, experimental results and report, making any necessary revisions, and ensuring the accuracy and academic integrity of the submitted work. |
 | Students' full names | Kerem Kızılkale, Berk Olçay, Mustafa Kemal Aktaş |
 | Planned submission date | 25 December 2026 |

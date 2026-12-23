@@ -79,6 +79,9 @@ def learning_curves():
             convergence.append({'environment':env,'method':label,'seeds_reaching_50_percent':len(reached),
                                 'mean_first_episode_reaching_50_percent':float(np.mean(reached)) if reached else '',
                                 'std_first_episode_reaching_50_percent':float(np.std(reached)) if reached else ''})
+        baseline = next(row for row in read(ROOT/'random-baseline/summary.csv')
+                        if row['environment'] == env and row['split'] == 'validation')
+        ax.axhline(100*float(baseline['success_rate_mean']), color='#64748b', linestyle='--', label='Random')
         ax.set(title=env, xlabel='Training episodes', ylim=(0, 105)); ax.grid(alpha=.2); ax.legend(fontsize=8)
     axes[0].set_ylabel('Validation success (%)'); fig.suptitle('Five-seed learning curves (mean ± std)')
     fig.savefig(OUTPUT / 'all-learning-curves.png', dpi=170); plt.close(fig)
