@@ -342,6 +342,6 @@ The [experiment appendix](EXPERIMENTS.md) provides the remaining reproducible co
 |---|---|
 | AI tools used | ChatGPT / Codex, GitHub Copilot and Claude (Anthropic) |
 | Purpose of use | **ChatGPT / Codex and GitHub Copilot** — Method discussion, code implementation, experiment tooling, verification, data analysis, code and report review, report drafting and website development. <br> **Claude** — Project planning, review of code and reported results, and drafting and editing the LaTeX report based on the group's experimental results. |
-| Review and responsibility | Draft declaration for group approval: We declare that we have reviewed the AI-generated content, made the necessary revisions and accept responsibility for the accuracy and academic integrity of the submitted work. |
+| Review and responsibility | We declare that the AI use described above accurately reflects the assistance used in this project. As a group, we accept responsibility for reviewing and validating the submitted code, experimental results and report, making any necessary revisions, and ensuring the accuracy and academic integrity of the submitted work. |
 | Students' full names | Kerem Kızılkale, Berk Olçay, Mustafa Kemal Aktaş |
-| Date and signatures | Planned submission date: 25 December 2026. Group approval and signatures pending. |
+| Planned submission date | 25 December 2026 |
