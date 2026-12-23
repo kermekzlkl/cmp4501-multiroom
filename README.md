@@ -193,6 +193,49 @@ The website groups the training stages by room count and includes matched interv
 | [![Early linear policy rollout](results/readme-previews/n2-linear-early.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-0.mp4) | [![Middle linear policy rollout](results/readme-previews/n2-linear-middle.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-1000.mp4) | [![Final linear policy rollout](results/readme-previews/n2-linear.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-2000.mp4) |
 | Timeout | Timeout | Goal in 7 steps |
 
+
+
+
+
+https://github.com/user-attachments/assets/24913f98-2b0c-435a-b8d6-1f3d1dde8f12
+
+
+
+https://github.com/user-attachments/assets/18cdca9e-05c0-478b-98ad-037a1eca499d
+
+
+
+https://github.com/user-attachments/assets/06571f95-7611-41cf-bd1d-54a8d5eafee3
+
+
+
+https://github.com/user-attachments/assets/7e1934d7-e599-4932-9622-c313acba451f
+
+
+
+https://github.com/user-attachments/assets/122e8666-0419-4174-b31b-ff7fcd865949
+
+
+
+https://github.com/user-attachments/assets/ca5aae7d-f5cd-40e5-8d70-919f6940aa38
+
+
+
+https://github.com/user-attachments/assets/e4c7dc91-f455-4ced-923a-fc506ea95f3b
+
+
+
+https://github.com/user-attachments/assets/eb3eddc3-283d-412b-bf32-28451bfc4345
+
+
+
+https://github.com/user-attachments/assets/12f767a3-8c62-493d-bf9a-d2fca5250ac8
+
+
+
+
+
+
 ### Representative successful rollouts
 
 | N4 · DQN with masking and rescue | N6 · DQN with masking and rescue |
