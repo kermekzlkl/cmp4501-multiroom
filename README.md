@@ -213,89 +213,31 @@ The interventions rescue the N2 DQN and N4 tabular trajectories on these layouts
 
 [Full matched-rollout manifest](results/matched-rollout-comparison/manifest.csv) · [Watch both original and improved policies in the video gallery](https://kermekzlkl.github.io/cmp4501-multiroom/#matched-rollouts).
 
-### Improved policy recordings
-
-
-
-https://github.com/user-attachments/assets/796652b7-35c8-4fec-b32b-789aa4ff5914
-
-
-
-https://github.com/user-attachments/assets/35cfa11b-4b6e-4910-bae9-ffd3e1157ab1
-
-
-
-https://github.com/user-attachments/assets/f27906e6-7506-423c-89d5-eaba6fa7a70b
-
-
-
-https://github.com/user-attachments/assets/6f1dd837-68dc-4d0e-83e7-965da6eabed5
-
-
-
-https://github.com/user-attachments/assets/28676663-409e-4e09-8a2a-ac0791671ec1
-
-
-
-https://github.com/user-attachments/assets/59c31362-4082-486f-aed8-184c28fb3dde
-
-
-
-https://github.com/user-attachments/assets/cc90bb97-323e-4deb-9ec9-582d03e3131d
-
-
-
-https://github.com/user-attachments/assets/ad8c0694-7388-4752-9641-001869238089
-
-
-
-https://github.com/user-attachments/assets/aadda194-3ca6-46eb-b8c7-90209e22701f
-
-
-
-
+### Side-by-side original and improved recordings
 
 #### N2 — 2 rooms
 
-**Tabular Q-learning — Goal in 7 steps** · [Original policy: Goal in 7 steps](results/matched-rollout-comparison/n2-tabular-original.mp4)
-
-https://github.com/user-attachments/assets/e4c7dc91-f455-4ced-923a-fc506ea95f3b
-
-**Linear approximate Q-learning — Goal in 11 steps** · [Original policy: Goal in 11 steps](results/matched-rollout-comparison/n2-linear-original.mp4)
-
-https://github.com/user-attachments/assets/eb3eddc3-283d-412b-bf32-28451bfc4345
-
-**DQN — Goal in 19 steps** · [Original policy: Timeout at 40 steps](results/matched-rollout-comparison/n2-dqn-original.mp4)
-
-https://github.com/user-attachments/assets/12f767a3-8c62-493d-bf9a-d2fca5250ac8
+| Original policy | Masking + rescue |
+|---|---|
+| **Tabular Q-learning** · Goal in 7 steps<br><video src="https://github.com/user-attachments/assets/cc90bb97-323e-4deb-9ec9-582d03e3131d" controls width="320"></video> | **Tabular Q-learning** · Goal in 7 steps<br><video src="https://github.com/user-attachments/assets/e4c7dc91-f455-4ced-923a-fc506ea95f3b" controls width="320"></video> |
+| **Linear approximate Q-learning** · Goal in 11 steps<br><video src="https://github.com/user-attachments/assets/ad8c0694-7388-4752-9641-001869238089" controls width="320"></video> | **Linear approximate Q-learning** · Goal in 11 steps<br><video src="https://github.com/user-attachments/assets/eb3eddc3-283d-412b-bf32-28451bfc4345" controls width="320"></video> |
+| **DQN** · Timeout at 40 steps<br><video src="https://github.com/user-attachments/assets/aadda194-3ca6-46eb-b8c7-90209e22701f" controls width="320"></video> | **DQN** · Goal in 19 steps<br><video src="https://github.com/user-attachments/assets/12f767a3-8c62-493d-bf9a-d2fca5250ac8" controls width="320"></video> |
 
 #### N4 — 4 rooms
 
-**Tabular Q-learning — Goal in 26 steps** · [Original policy: Timeout at 80 steps](results/matched-rollout-comparison/n4-tabular-original.mp4)
-
-https://github.com/user-attachments/assets/7e1934d7-e599-4932-9622-c313acba451f
-
-**Linear approximate Q-learning — Goal in 23 steps** · [Original policy: Goal in 23 steps](results/matched-rollout-comparison/n4-linear-original.mp4)
-
-https://github.com/user-attachments/assets/122e8666-0419-4174-b31b-ff7fcd865949
-
-**DQN — Goal in 23 steps** · [Original policy: Goal in 23 steps](results/matched-rollout-comparison/n4-dqn-original.mp4)
-
-https://github.com/user-attachments/assets/ca5aae7d-f5cd-40e5-8d70-919f6940aa38
+| Original policy | Masking + rescue |
+|---|---|
+| **Tabular Q-learning** · Timeout at 80 steps<br><video src="https://github.com/user-attachments/assets/6f1dd837-68dc-4d0e-83e7-965da6eabed5" controls width="320"></video> | **Tabular Q-learning** · Goal in 26 steps<br><video src="https://github.com/user-attachments/assets/7e1934d7-e599-4932-9622-c313acba451f" controls width="320"></video> |
+| **Linear approximate Q-learning** · Goal in 23 steps<br><video src="https://github.com/user-attachments/assets/28676663-409e-4e09-8a2a-ac0791671ec1" controls width="320"></video> | **Linear approximate Q-learning** · Goal in 23 steps<br><video src="https://github.com/user-attachments/assets/122e8666-0419-4174-b31b-ff7fcd865949" controls width="320"></video> |
+| **DQN** · Goal in 23 steps<br><video src="https://github.com/user-attachments/assets/59c31362-4082-486f-aed8-184c28fb3dde" controls width="320"></video> | **DQN** · Goal in 23 steps<br><video src="https://github.com/user-attachments/assets/ca5aae7d-f5cd-40e5-8d70-919f6940aa38" controls width="320"></video> |
 
 #### N6 — 6 rooms
 
-**Tabular Q-learning — Timeout at 120 steps** · [Original policy: Timeout at 120 steps](results/matched-rollout-comparison/n6-tabular-original.mp4)
-
-https://github.com/user-attachments/assets/24913f98-2b0c-435a-b8d6-1f3d1dde8f12
-
-**Linear approximate Q-learning — Goal in 50 steps** · [Original policy: Goal in 50 steps](results/matched-rollout-comparison/n6-linear-original.mp4)
-
-https://github.com/user-attachments/assets/18cdca9e-05c0-478b-98ad-037a1eca499d
-
-**DQN — Goal in 44 steps** · [Original policy: Goal in 44 steps](results/matched-rollout-comparison/n6-dqn-original.mp4)
-
-https://github.com/user-attachments/assets/06571f95-7611-41cf-bd1d-54a8d5eafee3
+| Original policy | Masking + rescue |
+|---|---|
+| **Tabular Q-learning** · Timeout at 120 steps<br><video src="https://github.com/user-attachments/assets/796652b7-35c8-4fec-b32b-789aa4ff5914" controls width="320"></video> | **Tabular Q-learning** · Timeout at 120 steps<br><video src="https://github.com/user-attachments/assets/24913f98-2b0c-435a-b8d6-1f3d1dde8f12" controls width="320"></video> |
+| **Linear approximate Q-learning** · Goal in 50 steps<br><video src="https://github.com/user-attachments/assets/35cfa11b-4b6e-4910-bae9-ffd3e1157ab1" controls width="320"></video> | **Linear approximate Q-learning** · Goal in 50 steps<br><video src="https://github.com/user-attachments/assets/18cdca9e-05c0-478b-98ad-037a1eca499d" controls width="320"></video> |
+| **DQN** · Goal in 44 steps<br><video src="https://github.com/user-attachments/assets/f27906e6-7506-423c-89d5-eaba6fa7a70b" controls width="320"></video> | **DQN** · Goal in 44 steps<br><video src="https://github.com/user-attachments/assets/06571f95-7611-41cf-bd1d-54a8d5eafee3" controls width="320"></video> |
 
 ### Additional training and inference recordings
 
