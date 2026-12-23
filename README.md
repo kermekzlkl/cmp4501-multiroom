@@ -2,7 +2,7 @@
 
 CMP4501 Introduction to Artificial Intelligence and Expert Systems · Fall 2026 · Group 21
 
-[Project website and videos](index.html) · [Detailed experiments and reproducibility appendix](EXPERIMENTS.md) · [GitHub repository](https://github.com/kermekzlkl/cmp4501-multiroom)
+[Project website and videos](https://kermekzlkl.github.io/cmp4501-multiroom/) · [Website source](index.html) · [Detailed experiments and reproducibility appendix](EXPERIMENTS.md) · [GitHub repository](https://github.com/kermekzlkl/cmp4501-multiroom)
 
 ## Abstract
 
@@ -14,7 +14,7 @@ MultiRoom requires sequential navigation through unfamiliar connected rooms unde
 
 We compare three value-based learning algorithms covered by the course material, analyze their learning curves and held-out results, then study controlled modifications to reward, training and inference. The main algorithm comparison and the additional policy interventions use documented evaluation protocols.
 
-## Environment and problem formulation
+## Environment and problem
 
 ### Environment description
 
@@ -36,7 +36,7 @@ The underlying MDP is $(\mathcal S,\mathcal A,P,R,\gamma)$. A full state $s_t$ c
 
 The original reward is $r_{t+1}=1-0.9t'/T$ on entering the goal, where $t'$ is the step count after the action and $T$ is the episode step limit, and zero otherwise. Success terminates the episode; reaching the step limit truncates it. We maximize discounted return $G_t=\sum_{k\ge0}\gamma^k r_{t+k+1}$ with $\gamma=0.99$ during learning. Evaluation reports the undiscounted original return and success rate.
 
-## Methodology
+## Method
 
 ### Tabular Q-learning
 
@@ -68,7 +68,11 @@ $$y=r'+\gamma(1-d)\max_{a'}Q_{\bar\theta}(o',a').$$
 
 We minimize the mean Huber loss between $Q_\theta(o,a)$ and $y$ using Adam (learning rate $0.001$) and gradient-norm clipping at 10. Experience replay and the fixed target reduce correlation between updates and fluctuations in the learning target. The same four actions, shaped training rewards, epsilon-greedy exploration and original evaluation reward apply to all agents. DQN has its own optimizer learning rate, since it uses gradient updates to a neural network rather than a tabular or linear TD step.
 
-### Training reward and exploration
+### Curriculum learning and zero-shot transfer
+
+The trained linear model has the same feature and action dimensions across room counts. A curriculum run initializes its weights from the validation-selected model of the previous environment with the corresponding training seed, then continues training in the harder environment. A direct learning run begins with zero weights under the same target-environment training budget. A zero-shot test uses pretrained weights without any target-environment learning. This separates immediate generalization from the effect of pretraining on subsequent learning. The curriculum incurs the additional cost of its previous stage, so target-environment learning curves compare adaptation efficiency rather than total training cost.
+
+## Reward and penalty design
 
 The optional shaped reward is
 
@@ -76,13 +80,17 @@ $$r'_{t+1}=r_{t+1}-0.01+0.025\mathbf 1\{\text{new cell}\}+0.1\mathbf 1\{\text{fi
 
 Novel cells and opened doors are tracked within each episode. Bonuses encourage navigation and door exploration while the step penalty discourages wasting steps. This design uses simulator information only to compute the training reward; the policy sees the local grid. The bonuses are heuristic and can change the optimal policy, so every evaluation uses the original environment reward.
 
+An additional N6 fine-tuning experiment used a shortest-path progress bonus $0.05(D(s_t)-D(s_{t+1}))$, where $D$ is the distance to the goal in the simulator map. This rewards movement toward the goal and penalizes movement away from it. The experiment did not improve the selected pretrained model (see the design-choice results below).
+
+## Exploration
+
 During training, a random action is chosen with probability $\varepsilon_k=\max(0.05,\varepsilon_0 d^{k-1})$ at episode $k$; otherwise the policy takes an action with maximum estimated value, breaking ties randomly. The initial experiments used $\varepsilon_0=1$ and decay $d=0.998$, followed by tuning with $d=0.9993$. Ordinary evaluation uses $\varepsilon=0$. The later inference intervention is evaluated separately.
 
-### Curriculum learning and zero-shot transfer
+The initial policy explores exclusively through random actions. At episode 1,000 in the N2 schedule, epsilon is approximately 0.135, and by episode 2,000 it has reached the minimum of 0.05. The slower N4/N6 schedule retains approximately 0.497 at episode 1,000 and reaches the minimum by episode 5,000. At inference, the optional stagnation intervention temporarily reintroduces exploration with epsilon 0.5 after six steps without discovering a new cell.
 
-The trained linear model has the same feature and action dimensions across room counts. A curriculum run initializes its weights from the validation-selected model of the previous environment with the corresponding training seed, then continues training in the harder environment. A direct learning run begins with zero weights under the same target-environment training budget. A zero-shot test uses pretrained weights without any target-environment learning. This separates immediate generalization from the effect of pretraining on subsequent learning. The curriculum incurs the additional cost of its previous stage, so target-environment learning curves compare adaptation efficiency rather than total training cost.
+## Experiments and comparisons
 
-## Experimental setup
+We compare the random baseline and three learning algorithms, original and shaped training rewards, direct learning and curriculum transfer, and the effect of action masking and history-triggered exploration on fixed trained models. Learning curves show validation performance during training, and held-out evaluations measure final generalization.
 
 ### Training configuration
 
@@ -164,9 +172,35 @@ N4 DQN achieved at least 89% success for every seed; N6 DQN achieved 80%, 94%, 9
 
 [Full intervention experiments](EXPERIMENTS.md#stagnation-triggered-exploration-at-inference) · [All-algorithm raw N2](results/n2-traditional-rescue-confirmation/summary.csv) · [N4](results/n4-traditional-rescue-confirmation/summary.csv) · [N6](results/n6-traditional-rescue-confirmation/summary.csv) · [DQN confirmation data](results/rescue-analysis/summary.csv)
 
-### Example rollouts
+### Final metrics for the best evaluated configurations
+
+All three configurations below use action masking and stagnation-triggered exploration. Each score summarizes five training seeds and 100 held-out episodes per seed on the matched confirmation layouts. Mean return uses the original reward, and mean steps includes unsuccessful episodes.
+
+| Environment | Agent | Success rate (%) | Mean return | Mean steps |
+|---|---|---:|---:|---:|
+| N2 | Linear Q-learning | 94.8 ± 4.3 | 0.7581 | 10.52 |
+| N4 | DQN | 93.4 ± 4.6 | 0.6979 | 26.26 |
+| N6 | DQN | 86.4 ± 9.0 | 0.4852 | 66.83 |
+
+## Videos
 
 The website groups the training stages by room count and includes matched intervention examples. The selected videos illustrate individual trajectories and do not estimate average performance.
+
+### Learning stages on the same N2 layout
+
+| Early · Episode 0 | Middle · Episode 1,000 | Final · Episode 2,000 |
+|---|---|---|
+| [![Early linear policy rollout](results/readme-previews/n2-linear-early.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-0.mp4) | [![Middle linear policy rollout](results/readme-previews/n2-linear-middle.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-1000.mp4) | [![Final linear policy rollout](results/readme-previews/n2-linear.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n2-comparison/videos/linear-episode-2000.mp4) |
+| Timeout | Timeout | Goal in 7 steps |
+
+### Representative successful rollouts
+
+| N4 · DQN with masking and rescue | N6 · DQN with masking and rescue |
+|---|---|
+| [![N4 DQN rollout](results/readme-previews/n4-dqn.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n4-traditional-rescue-confirmation/videos/dqn.mp4) | [![N6 DQN rescue rollout](results/readme-previews/n6-dqn-rescue.gif)](https://kermekzlkl.github.io/cmp4501-multiroom/results/n6-rescue-confirmation/videos/rescue.mp4) |
+| Goal in 23 steps | Goal in 60 steps |
+
+Click an animated preview to open the original MP4, or visit the [video gallery with playback controls](https://kermekzlkl.github.io/cmp4501-multiroom/#videos).
 
 | Example | Outcome | Video |
 |---|---|---|
@@ -177,7 +211,7 @@ The website groups the training stages by room count and includes matched interv
 | N6 rescue, identical layout and weights | Timeout / timeout / goal in 60 steps | [Original](results/n6-rescue-confirmation/videos/original.mp4) · [Masked](results/n6-rescue-confirmation/videos/masked.mp4) · [Rescue](results/n6-rescue-confirmation/videos/rescue.mp4) |
 | N4 all algorithms with the same inference rules | Goal in 26 / 23 / 23 steps on the same layout | [Tabular](results/n4-traditional-rescue-confirmation/videos/tabular.mp4) · [Linear](results/n4-traditional-rescue-confirmation/videos/linear.mp4) · [DQN](results/n4-traditional-rescue-confirmation/videos/dqn.mp4) |
 
-[Open the full video gallery](index.html#videos).
+[Open the full video gallery](https://kermekzlkl.github.io/cmp4501-multiroom/#videos).
 
 ## Analysis of design choices
 
@@ -195,6 +229,8 @@ The experiments below compare individual design choices where possible; the N2 t
 | N6 masked fine-tuning (3 seeds) | Pretrained 70.7%; final weights-only 49.3%; final full-state 58.7%. All selected starting model | [Full-state comparison](EXPERIMENTS.md#fine-tuning-with-retained-training-state) |
 
 Reward shaping improved N2 exploration in the matched comparison. Extra training and checkpoint selection improved stability, but additional fine-tuning and the tested memory representation did not reliably improve N6. The successful inference interventions are documented alongside these negative results to distinguish the effects of the learned model, action constraints and history-based exploration.
+
+![N2 reward-shaping comparison on held-out layouts](results/n2-comparison/test_success.png)
 
 ## Discussion
 
@@ -214,15 +250,25 @@ The main comparisons use five training seeds, while later training pilots use th
 
 Across MiniGrid MultiRoom difficulty levels, linear Q-learning achieved the strongest ordinary N2 result and DQN achieved the strongest ordinary N4 and N6 results. Direct DQN reached 45.2% on N6 within a 5,000-episode budget, while additional training pilots showed limited benefit. Observation-based action masking and history-triggered exploration improved the existing policies on matched held-out layouts, reaching 94.8% for N2 linear Q-learning, 93.4% for N4 DQN and 86.4% for N6 DQN. The independent N6 robustness check reached 88.6%. The experiments quantify the combined contributions of learned value estimation and domain-informed inference under partial observability.
 
-## Reproducibility
+## How to run
 
 ```bash
+git clone https://github.com/kermekzlkl/cmp4501-multiroom.git
+cd cmp4501-multiroom
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
 FFmpeg is required for recording videos. Run from the repository root:
+
+```bash
+# Train a linear agent on N2 and record early, middle and final rollouts.
+python train.py --agent linear --env MiniGrid-MultiRoom-N2-S4-v0 --episodes 2000 --seed 0 --alpha 0.1 --epsilon-decay 0.998 --eval-every 1000 --shaping --record-videos --output results/new-n2-linear
+
+# Evaluate the model selected on validation layouts.
+python evaluate.py --model results/new-n2-linear/best-model.npz --env MiniGrid-MultiRoom-N2-S4-v0 --episodes 100 --test-seed-base 3950000000
+```
 
 ```bash
 # Reproduce the N6 direct DQN training run.
@@ -247,13 +293,16 @@ The [experiment appendix](EXPERIMENTS.md) provides the remaining reproducible co
 
 | Group member | Student number | Contribution |
 |---|---|---|
-| Pending group confirmation | Pending | Pending confirmation |
+| Kerem Kızılkale | 2201463 | Project planning, repository and development environment setup, environment analysis and MDP formulation, report preparation and editing. |
+| Berk Olçay | 2262158 | Review of learning methods and experimental results, literature and course material review, code testing, and report proofreading. |
+| Mustafa Kemal Aktaş | 2368557 | Implementation of the three learning agents and training and evaluation pipeline, experiment execution and analysis, website development and video preparation. |
 
 ## AI use declaration
 
 | Item | Declaration |
 |---|---|
-| AI tools used | ChatGPT / Codex and GitHub Copilot |
-| Purpose | Method discussion, implementation, experiment tooling, verification, data analysis, source and report reviews, report drafting and website updates |
-| Review and responsibility | Group review and approval pending. Members must verify the code, results and report and confirm responsibility for the submitted work. |
-| Students' full names, date and signatures | Pending group confirmation |
+| AI tools used | ChatGPT / Codex, GitHub Copilot and Claude (Anthropic) |
+| Purpose of use | **ChatGPT / Codex and GitHub Copilot** — Method discussion, code implementation, experiment tooling, verification, data analysis, code and report review, report drafting and website development. <br> **Claude** — Project planning, review of code and reported results, and drafting and editing the LaTeX report based on the group's experimental results. |
+| Review and responsibility | Draft declaration for group approval: We declare that we have reviewed the AI-generated content, made the necessary revisions and accept responsibility for the accuracy and academic integrity of the submitted work. |
+| Students' full names | Kerem Kızılkale, Berk Olçay, Mustafa Kemal Aktaş |
+| Date and signatures | Planned submission date: 25 December 2026. Group approval and signatures pending. |
