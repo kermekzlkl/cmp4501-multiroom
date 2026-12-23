@@ -215,6 +215,46 @@ The interventions rescue the N2 DQN and N4 tabular trajectories on these layouts
 
 ### Improved policy recordings
 
+
+
+https://github.com/user-attachments/assets/796652b7-35c8-4fec-b32b-789aa4ff5914
+
+
+
+https://github.com/user-attachments/assets/35cfa11b-4b6e-4910-bae9-ffd3e1157ab1
+
+
+
+https://github.com/user-attachments/assets/f27906e6-7506-423c-89d5-eaba6fa7a70b
+
+
+
+https://github.com/user-attachments/assets/6f1dd837-68dc-4d0e-83e7-965da6eabed5
+
+
+
+https://github.com/user-attachments/assets/28676663-409e-4e09-8a2a-ac0791671ec1
+
+
+
+https://github.com/user-attachments/assets/59c31362-4082-486f-aed8-184c28fb3dde
+
+
+
+https://github.com/user-attachments/assets/cc90bb97-323e-4deb-9ec9-582d03e3131d
+
+
+
+https://github.com/user-attachments/assets/ad8c0694-7388-4752-9641-001869238089
+
+
+
+https://github.com/user-attachments/assets/aadda194-3ca6-46eb-b8c7-90209e22701f
+
+
+
+
+
 #### N2 — 2 rooms
 
 **Tabular Q-learning — Goal in 7 steps** · [Original policy: Goal in 7 steps](results/matched-rollout-comparison/n2-tabular-original.mp4)
